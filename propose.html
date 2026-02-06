@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Propose Day 💌</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse 120% 100% at 50% -20%, rgba(255, 182, 193, 0.6), transparent 45%),
+    radial-gradient(ellipse 80% 80% at 50% 50%, #ffd9e2, #ffb3c1),
+    radial-gradient(ellipse 100% 80% at 50% 110%, #ff9fb0, #ff7d94);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  text-align: center;
+  overflow: hidden;
+  position: relative;
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(ellipse 70% 60% at 50% 50%, transparent 50%, rgba(100, 30, 50, 0.06) 100%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Floating hearts background */
+.hearts-bg {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.heart-float {
+  position: absolute;
+  font-size: 1.2rem;
+  opacity: 0.2;
+  animation: floatUp 12s linear infinite;
+}
+
+.heart-float:nth-child(1) { left: 8%; top: 90%; animation-delay: 0s; animation-duration: 14s; }
+.heart-float:nth-child(2) { left: 25%; top: 85%; animation-delay: -3s; animation-duration: 11s; }
+.heart-float:nth-child(3) { left: 60%; top: 92%; animation-delay: -6s; animation-duration: 13s; }
+.heart-float:nth-child(4) { left: 80%; top: 88%; animation-delay: -2s; animation-duration: 15s; }
+.heart-float:nth-child(5) { left: 15%; top: 95%; animation-delay: -5s; animation-duration: 12s; }
+.heart-float:nth-child(6) { left: 70%; top: 90%; animation-delay: -8s; animation-duration: 16s; }
+.heart-float:nth-child(7) { left: 40%; top: 93%; animation-delay: -1s; animation-duration: 10s; }
+.heart-float:nth-child(8) { left: 92%; top: 87%; animation-delay: -4s; animation-duration: 14s; }
+
+@keyframes floatUp {
+  0% { transform: translateY(0) scale(0.8); opacity: 0; }
+  10% { opacity: 0.2; }
+  90% { opacity: 0.1; }
+  100% { transform: translateY(-100vh) scale(1); opacity: 0; }
+}
+
+.propose-wrap {
+  position: relative;
+  z-index: 2;
+  max-width: 380px;
+  padding: 32px 24px;
+  opacity: 0;
+  animation: proposeIn 1.2s ease-out forwards;
+  transition: opacity 0.5s ease;
+}
+
+.propose-wrap.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+@keyframes proposeIn {
+  from { opacity: 0; transform: scale(0.92) translateY(20px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+/* Letter-by-letter reveal */
+.letter-reveal .letter {
+  opacity: 0;
+  display: inline-block;
+  animation: letterIn 0.4s ease-out forwards;
+}
+
+.letter-reveal .letter.space {
+  display: inline;
+}
+
+@keyframes letterIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.badge {
+  display: inline-block;
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #a83d5a;
+  margin-bottom: 12px;
+  font-weight: 600;
+  padding: 6px 14px;
+  background: linear-gradient(135deg, rgba(255, 230, 238, 0.9), rgba(255, 210, 225, 0.7));
+  border-radius: 24px;
+  border: 1px solid rgba(200, 100, 130, 0.25);
+}
+
+.propose-wrap h1 {
+  font-size: 1.85rem;
+  font-weight: 600;
+  margin: 0 0 8px;
+  line-height: 1.35;
+  background: linear-gradient(135deg, #8b2942 0%, #b83a5c 50%, #7a1f38 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.propose-wrap .sub {
+  font-size: 1.05rem;
+  color: #9b4060;
+  margin-bottom: 28px;
+  font-style: italic;
+  letter-spacing: 0.05em;
+}
+
+/* Ring visual */
+.ring-visual {
+  width: 72px;
+  height: 72px;
+  margin: 0 auto 24px;
+  position: relative;
+  animation: ringGlow 3s ease-in-out infinite;
+}
+
+.ring-visual::before {
+  content: "";
+  position: absolute;
+  inset: -8px;
+  background: radial-gradient(circle, rgba(220, 20, 60, 0.15) 0%, transparent 70%);
+  border-radius: 50%;
+}
+
+.ring-visual svg {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 4px 12px rgba(139, 0, 0, 0.2));
+}
+
+.ring-yes {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #8b2942;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.ring-visual.has-yes .ring-yes {
+  opacity: 1;
+}
+
+@keyframes ringGlow {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.05); opacity: 0.9; }
+}
+
+.question {
+  font-size: 1.35rem;
+  color: #3d1222;
+  margin-bottom: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  line-height: 1.5;
+}
+
+.ask-more {
+  font-size: 1.05rem;
+  color: #6b3a4a;
+  line-height: 1.7;
+  margin-bottom: 28px;
+  font-style: italic;
+  letter-spacing: 0.02em;
+  max-width: 320px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.ask-more p {
+  margin: 0 0 8px;
+}
+
+.ask-more p:last-child {
+  margin-bottom: 0;
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+  align-items: center;
+  position: relative;
+  min-height: 52px;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(16px);
+  transition: opacity 0.5s ease, transform 0.5s ease, pointer-events 0s linear 0.5s;
+}
+
+.buttons.visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.buttons.visible .btn-yes {
+  opacity: 0;
+  animation: btnYesIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+.buttons.visible .btn-no {
+  opacity: 0;
+  animation: btnNoIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) 0.15s forwards;
+}
+
+@keyframes btnYesIn {
+  from { opacity: 0; transform: scale(0.6) translateY(12px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@keyframes btnNoIn {
+  from { opacity: 0; transform: scale(0.6) translateY(12px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.btn {
+  padding: 14px 28px;
+  font-size: 1.1rem;
+  font-family: inherit;
+  border-radius: 999px;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn:focus {
+  outline: 2px solid rgba(184, 58, 92, 0.5);
+  outline-offset: 3px;
+}
+
+.btn-yes {
+  background: linear-gradient(135deg, #e84a6f, #c41e3a);
+  color: #fff;
+  box-shadow: 0 4px 16px rgba(196, 30, 58, 0.35);
+}
+
+.btn-yes:hover {
+  transform: scale(1.05);
+  box-shadow: 0 6px 24px rgba(196, 30, 58, 0.45);
+}
+
+.btn-yes:active {
+  transform: scale(0.98);
+}
+
+.btn-no-wrap {
+  position: relative;
+  display: inline-block;
+  transition: transform 0.15s ease-out;
+}
+
+.btn-no {
+  background: linear-gradient(135deg, #f0e6ea, #e8d4dc);
+  color: #6b3a4a;
+  box-shadow: 0 2px 10px rgba(100, 50, 70, 0.15);
+  position: relative;
+  transition: transform 0.15s ease-out;
+  pointer-events: none;
+  cursor: default;
+}
+
+.btn-no:hover {
+  transform: scale(1.02);
+}
+
+#message {
+  margin-top: 24px;
+  min-height: 48px;
+  font-size: 1.15rem;
+  color: #5a0028;
+  line-height: 1.5;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+#message.show {
+  opacity: 1;
+  animation: messageIn 0.5s ease-out;
+}
+
+@keyframes messageIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Celebration overlay (Yes) */
+.celebration {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.5s ease, visibility 0.5s;
+}
+
+.celebration.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.celebration .confetti {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.confetti-piece {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  animation: confettiFall 4s ease-out forwards;
+  top: -20px;
+}
+
+.confetti-piece:nth-child(1) { left: 10%; background: #ff4d6d; animation-delay: 0.1s; }
+.confetti-piece:nth-child(2) { left: 20%; background: #ff8fa3; animation-delay: 0.2s; }
+.confetti-piece:nth-child(3) { left: 30%; background: #ffb3c1; animation-delay: 0.05s; }
+.confetti-piece:nth-child(4) { left: 40%; background: #ff4d6d; animation-delay: 0.3s; }
+.confetti-piece:nth-child(5) { left: 50%; background: #ff8fa3; animation-delay: 0.15s; }
+.confetti-piece:nth-child(6) { left: 60%; background: #ffb3c1; animation-delay: 0.25s; }
+.confetti-piece:nth-child(7) { left: 70%; background: #ff4d6d; animation-delay: 0.1s; }
+.confetti-piece:nth-child(8) { left: 80%; background: #ff8fa3; animation-delay: 0.35s; }
+.confetti-piece:nth-child(9) { left: 90%; background: #ffb3c1; animation-delay: 0.2s; }
+.confetti-piece:nth-child(10) { left: 15%; background: #ff4d6d; animation-delay: 0.4s; }
+.confetti-piece:nth-child(11) { left: 45%; background: #ff8fa3; animation-delay: 0.05s; }
+.confetti-piece:nth-child(12) { left: 75%; background: #ffb3c1; animation-delay: 0.3s; }
+.confetti-piece:nth-child(13) { left: 5%; background: #ff4d6d; animation-delay: 0.2s; }
+.confetti-piece:nth-child(14) { left: 35%; background: #ff8fa3; animation-delay: 0.45s; }
+.confetti-piece:nth-child(15) { left: 65%; background: #ffb3c1; animation-delay: 0.15s; }
+.confetti-piece:nth-child(16) { left: 95%; background: #ff4d6d; animation-delay: 0.35s; }
+
+@keyframes confettiFall {
+  0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(100vh) rotate(720deg); opacity: 0.3; }
+}
+
+/* Ring with "Yes" inside on celebration */
+.celebration-ring-wrap {
+  position: relative;
+  z-index: 2;
+  width: 88px;
+  height: 88px;
+  margin: 0 auto 20px;
+  animation: celebratePop 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) 0.2s both;
+}
+
+.celebration-ring-wrap svg {
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 4px 16px rgba(139, 0, 0, 0.25));
+}
+
+.celebration-ring-wrap .ring-yes-text {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: #8b2942;
+  margin: 0;
+  text-shadow: 0 1px 4px rgba(255, 255, 255, 0.8);
+}
+
+.celebration-text {
+  position: relative;
+  z-index: 2;
+  font-size: 2rem;
+  font-weight: 600;
+  color: #8b2942;
+  text-shadow: 0 2px 20px rgba(255, 255, 255, 0.8);
+  animation: celebratePop 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) 0.4s both;
+  margin: 0;
+}
+
+.celebration-sub {
+  margin-top: 12px;
+  font-size: 1.2rem;
+  font-style: italic;
+  color: #b83a5c;
+  animation: celebratePop 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) 0.6s both;
+}
+
+@keyframes celebratePop {
+  from { opacity: 0; transform: scale(0.3); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* Hearts burst on Yes */
+.hearts-burst {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.hearts-burst span {
+  position: absolute;
+  font-size: 1.5rem;
+  left: 50%;
+  top: 50%;
+  opacity: 0;
+  animation: heartBurst 1.5s ease-out forwards;
+}
+
+.hearts-burst span:nth-child(1) { animation-delay: 0s; transform: translate(-50%, -50%); }
+.hearts-burst span:nth-child(2) { animation-delay: 0.1s; transform: translate(-50%, -50%); }
+.hearts-burst span:nth-child(3) { animation-delay: 0.2s; transform: translate(-50%, -50%); }
+.hearts-burst span:nth-child(4) { animation-delay: 0.3s; transform: translate(-50%, -50%); }
+.hearts-burst span:nth-child(5) { animation-delay: 0.4s; transform: translate(-50%, -50%); }
+.hearts-burst span:nth-child(6) { animation-delay: 0.5s; transform: translate(-50%, -50%); }
+.hearts-burst span:nth-child(7) { animation-delay: 0.6s; transform: translate(-50%, -50%); }
+.hearts-burst span:nth-child(8) { animation-delay: 0.7s; transform: translate(-50%, -50%); }
+
+@keyframes heartBurst {
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(0); }
+  20% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+  100% {
+    opacity: 0;
+    transform: translate(
+      calc(-50% + var(--dx, 0px)),
+      calc(-50% + var(--dy, 0px))
+    ) scale(0.5);
+  }
+}
+
+.hearts-burst span:nth-child(1) { --dx: -80px; --dy: -60px; }
+.hearts-burst span:nth-child(2) { --dx: 70px; --dy: -70px; }
+.hearts-burst span:nth-child(3) { --dx: -60px; --dy: 50px; }
+.hearts-burst span:nth-child(4) { --dx: 65px; --dy: 55px; }
+.hearts-burst span:nth-child(5) { --dx: -90px; --dy: 10px; }
+.hearts-burst span:nth-child(6) { --dx: 85px; --dy: 5px; }
+.hearts-burst span:nth-child(7) { --dx: 0px; --dy: -90px; }
+.hearts-burst span:nth-child(8) { --dx: 0px; --dy: 80px; }
+</style>
+</head>
+
+<body>
+
+<div class="hearts-bg" aria-hidden="true">
+  <span class="heart-float">💕</span>
+  <span class="heart-float">💗</span>
+  <span class="heart-float">💖</span>
+  <span class="heart-float">💕</span>
+  <span class="heart-float">💗</span>
+  <span class="heart-float">💖</span>
+  <span class="heart-float">💕</span>
+  <span class="heart-float">💗</span>
+</div>
+
+<div class="propose-wrap" id="propose-wrap">
+  <div class="badge">Propose Day</div>
+  <h1 class="letter-reveal">If love could ask quietly,<br>without pressure…</h1>
+  <p class="sub letter-reveal">Would you like to be my Valentine?</p>
+
+  <div class="ring-visual" id="ring-visual">
+    <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <circle cx="32" cy="32" r="28" stroke="url(#ringGrad)" stroke-width="3" fill="none"/>
+      <circle cx="32" cy="32" r="18" stroke="url(#ringGrad2)" stroke-width="2" fill="rgba(255,240,245,0.5)"/>
+      <defs>
+        <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" style="stop-color:#e84a6f"/>
+          <stop offset="100%" style="stop-color:#8b0000"/>
+        </linearGradient>
+        <linearGradient id="ringGrad2" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" style="stop-color:#ffb3c1"/>
+          <stop offset="100%" style="stop-color:#c41e3a"/>
+        </linearGradient>
+      </defs>
+    </svg>
+    <span class="ring-yes" id="ring-yes" aria-hidden="true">Yes</span>
+  </div>
+
+  <p class="question letter-reveal">Will you say yes?</p>
+
+  <div class="ask-more">
+    <p class="letter-reveal">I didn't need a special day to know—I just needed one day to ask.</p>
+    <p class="letter-reveal">You're the one I've been saving this question for.</p>
+    <p class="letter-reveal">Will you be my Valentine? My today, my tomorrow, my always. 💗</p>
+  </div>
+
+  <div class="buttons">
+    <button type="button" class="btn btn-yes" id="btn-yes" onclick="yesClicked()">Yes ❤️</button>
+    <div class="btn-no-wrap" id="btn-no-wrap" role="presentation">
+      <button type="button" class="btn btn-no" id="btn-no" disabled aria-hidden="true" tabindex="-1">No 🤍</button>
+    </div>
+  </div>
+
+  <div id="message"></div>
+</div>
+
+<!-- Celebration overlay -->
+<div class="celebration" id="celebration">
+  <div class="confetti">
+    <span class="confetti-piece"></span><span class="confetti-piece"></span><span class="confetti-piece"></span>
+    <span class="confetti-piece"></span><span class="confetti-piece"></span><span class="confetti-piece"></span>
+    <span class="confetti-piece"></span><span class="confetti-piece"></span><span class="confetti-piece"></span>
+    <span class="confetti-piece"></span><span class="confetti-piece"></span><span class="confetti-piece"></span>
+    <span class="confetti-piece"></span><span class="confetti-piece"></span><span class="confetti-piece"></span>
+  </div>
+  <div class="hearts-burst">
+    <span aria-hidden="true">❤️</span><span>💕</span><span>💗</span><span>💖</span><span>❤️</span><span>💕</span><span>💗</span><span>💖</span>
+  </div>
+  <div class="celebration-ring-wrap">
+    <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <circle cx="32" cy="32" r="28" stroke="url(#ringGradCeleb)" stroke-width="3" fill="none"/>
+      <circle cx="32" cy="32" r="18" stroke="url(#ringGrad2Celeb)" stroke-width="2" fill="rgba(255,240,245,0.6)"/>
+      <defs>
+        <linearGradient id="ringGradCeleb" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" style="stop-color:#e84a6f"/>
+          <stop offset="100%" style="stop-color:#8b0000"/>
+        </linearGradient>
+        <linearGradient id="ringGrad2Celeb" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" style="stop-color:#ffb3c1"/>
+          <stop offset="100%" style="stop-color:#c41e3a"/>
+        </linearGradient>
+      </defs>
+    </svg>
+    <p class="ring-yes-text">Yes</p>
+  </div>
+  <p class="celebration-text">Thank you for choosing with your heart 💕</p>
+  <p class="celebration-sub">You're my Valentine!</p>
+</div>
+
+<script>
+(function() {
+  /* Letter-by-letter: wrap each character in .letter with staggered animation-delay */
+  function initLetterReveal() {
+    var startDelay = 0.6;
+    var perLetter = 1;
+    var letterDuration = 0.4;
+    var els = document.querySelectorAll('.letter-reveal');
+    els.forEach(function(el, elIndex) {
+      var html = el.innerHTML;
+      var parts = html.split(/(<br\s*\/?>)/i);
+      var newHtml = '';
+      var delay = startDelay + elIndex * 0.8;
+      parts.forEach(function(part) {
+        if (/<br\s*\/?>/i.test(part)) {
+          newHtml += part;
+        } else {
+          for (var i = 0; i < part.length; i++) {
+            var ch = part[i];
+            var spanClass = 'letter' + (ch === ' ' ? ' space' : '');
+            newHtml += '<span class="' + spanClass + '" style="animation-delay: ' + delay + 's">' + (ch === ' ' ? '\u00A0' : ch) + '</span>';
+            delay += perLetter;
+          }
+        }
+      });
+      el.innerHTML = newHtml;
+    });
+    /* Show Yes/No buttons after last letter has appeared */
+    var letters = document.querySelectorAll('.letter-reveal .letter');
+    var maxDelay = 0;
+    letters.forEach(function(letter) {
+      var style = letter.getAttribute('style') || '';
+      var match = style.match(/animation-delay:\s*([\d.]+)s/);
+      if (match) {
+        var d = parseFloat(match[1]);
+        if (d > maxDelay) maxDelay = d;
+      }
+    });
+    var showButtonsAt = (maxDelay + letterDuration + 0.3) * 1000;
+    var buttonsEl = document.querySelector('.buttons');
+    if (buttonsEl) {
+      setTimeout(function() {
+        buttonsEl.classList.add('visible');
+      }, showButtonsAt);
+    }
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initLetterReveal);
+  } else {
+    initLetterReveal();
+  }
+
+  var noWrap = document.getElementById('btn-no-wrap');
+  var noButton = document.getElementById('btn-no');
+
+  function moveNoButton() {
+    if (!noWrap) return;
+    var proposeWrap = document.getElementById('propose-wrap');
+    var maxX = proposeWrap ? (proposeWrap.offsetWidth / 2 - 70) : 120;
+    var maxY = proposeWrap ? (proposeWrap.offsetHeight / 2 - 30) : 80;
+    var x = (Math.random() - 0.5) * 2 * maxX;
+    var y = (Math.random() - 0.5) * 2 * maxY;
+    noWrap.style.transform = 'translate(' + x + 'px, ' + y + 'px)';
+  }
+
+  function moveNoTouch(e) {
+    if (e.touches && e.touches.length && noWrap) {
+      var rect = noWrap.getBoundingClientRect();
+      var touchX = e.touches[0].clientX;
+      var touchY = e.touches[0].clientY;
+      if (touchX >= rect.left && touchX <= rect.right && touchY >= rect.top && touchY <= rect.bottom) {
+        moveNoButton();
+      }
+    }
+  }
+
+  function preventNoClick(e) {
+    e.preventDefault();
+    e.stopPropagation();
+    moveNoButton();
+  }
+
+  if (noWrap) {
+    noWrap.addEventListener('mouseenter', moveNoButton);
+    noWrap.addEventListener('touchstart', moveNoTouch, { passive: true });
+    noWrap.addEventListener('mousedown', preventNoClick);
+    noWrap.addEventListener('pointerdown', preventNoClick);
+    noWrap.addEventListener('click', preventNoClick);
+  }
+
+  window.yesClicked = function() {
+    var msg = document.getElementById('message');
+    if (msg) {
+      msg.textContent = '';
+      msg.classList.remove('show');
+    }
+    var ringVisual = document.getElementById('ring-visual');
+    var ringYes = document.getElementById('ring-yes');
+    if (ringVisual && ringYes) ringVisual.classList.add('has-yes');
+    var wrap = document.getElementById('propose-wrap');
+    if (wrap) wrap.classList.add('hidden');
+    var cel = document.getElementById('celebration');
+    if (cel) cel.classList.add('active');
+  };
+})();
+</script>
+
+</body>
+</html>

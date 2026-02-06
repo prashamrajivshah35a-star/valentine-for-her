@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hug Day 🤍</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse 120% 100% at 50% -10%, rgba(255, 200, 210, 0.5), transparent 45%),
+    radial-gradient(ellipse 90% 80% at 50% 50%, #fff5f7, #ffe8ec),
+    radial-gradient(ellipse 100% 90% at 50% 105%, #ffdde5, #f5d0d8);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  text-align: center;
+  overflow: hidden;
+  position: relative;
+  animation: pageIn 0.8s ease-out;
+}
+
+@keyframes pageIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Living: breathing background glow */
+body::before {
+  content: "";
+  position: fixed;
+  inset: -20%;
+  background: radial-gradient(ellipse 80% 80% at 50% 50%, rgba(255, 182, 193, 0.25) 0%, transparent 60%);
+  pointer-events: none;
+  z-index: 0;
+  animation: breathBg 5s ease-in-out infinite;
+}
+
+@keyframes breathBg {
+  0%, 100% { opacity: 0.6; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.08); }
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(ellipse 65% 55% at 50% 50%, transparent 55%, rgba(120, 60, 80, 0.06) 100%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Floating hearts – rising like bubbles (live) */
+.hearts-bg {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.heart-float {
+  position: absolute;
+  font-size: 1.15rem;
+  opacity: 0;
+  animation: heartRise 18s linear infinite;
+  bottom: -30px;
+}
+
+.heart-float:nth-child(1) { left: 8%; animation-delay: 0s; animation-duration: 14s; }
+.heart-float:nth-child(2) { left: 22%; animation-delay: -3s; animation-duration: 16s; }
+.heart-float:nth-child(3) { left: 38%; animation-delay: -6s; animation-duration: 13s; }
+.heart-float:nth-child(4) { left: 55%; animation-delay: -1s; animation-duration: 19s; }
+.heart-float:nth-child(5) { left: 72%; animation-delay: -4s; animation-duration: 15s; }
+.heart-float:nth-child(6) { left: 88%; animation-delay: -7s; animation-duration: 17s; }
+.heart-float:nth-child(7) { left: 15%; animation-delay: -2s; animation-duration: 12s; }
+.heart-float:nth-child(8) { left: 45%; animation-delay: -5s; animation-duration: 20s; }
+.heart-float:nth-child(9) { left: 65%; animation-delay: -8s; animation-duration: 14s; }
+.heart-float:nth-child(10) { left: 92%; animation-delay: -4.5s; animation-duration: 16s; }
+.heart-float:nth-child(11) { left: 5%; animation-delay: -9s; animation-duration: 18s; }
+.heart-float:nth-child(12) { left: 78%; animation-delay: -2.5s; animation-duration: 15s; }
+
+@keyframes heartRise {
+  0% { transform: translateY(0) scale(0.8) rotate(0deg); opacity: 0; }
+  8% { opacity: 0.28; }
+  92% { opacity: 0.15; }
+  100% { transform: translateY(-120vh) scale(1) rotate(15deg); opacity: 0; }
+}
+
+/* Sparkles – twinkle around the hug (live) */
+.sparkles {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.sparkle {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: rgba(255, 182, 193, 0.9);
+  border-radius: 50%;
+  box-shadow: 0 0 8px rgba(255, 182, 193, 0.6);
+  opacity: 0;
+  animation: twinkle 2.5s ease-in-out infinite;
+}
+
+.sparkle:nth-child(1) { left: 20%; top: 35%; animation-delay: 0s; }
+.sparkle:nth-child(2) { left: 80%; top: 40%; animation-delay: 0.4s; }
+.sparkle:nth-child(3) { left: 50%; top: 28%; animation-delay: 0.8s; }
+.sparkle:nth-child(4) { left: 30%; top: 55%; animation-delay: 0.2s; }
+.sparkle:nth-child(5) { left: 70%; top: 52%; animation-delay: 0.6s; }
+.sparkle:nth-child(6) { left: 15%; top: 48%; animation-delay: 1s; }
+.sparkle:nth-child(7) { left: 85%; top: 45%; animation-delay: 0.3s; }
+.sparkle:nth-child(8) { left: 45%; top: 62%; animation-delay: 0.7s; }
+.sparkle:nth-child(9) { left: 55%; top: 38%; animation-delay: 0.1s; }
+.sparkle:nth-child(10) { left: 25%; top: 42%; animation-delay: 0.5s; }
+.sparkle:nth-child(11) { left: 75%; top: 58%; animation-delay: 0.9s; }
+.sparkle:nth-child(12) { left: 50%; top: 48%; animation-delay: 0.35s; }
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0; transform: scale(0.5); }
+  50% { opacity: 1; transform: scale(1.2); }
+}
+
+/* —— Unique: arms that wrap around you (a hug from the page) —— */
+.hug-arms {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.arm {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 42%;
+  max-width: 200px;
+  background: linear-gradient(180deg, transparent 0%, rgba(255, 182, 193, 0.25) 25%, rgba(255, 182, 193, 0.45) 50%, rgba(255, 182, 193, 0.25) 75%, transparent 100%);
+  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+  transform-origin: center center;
+  opacity: 0;
+  animation: armWrap 22s cubic-bezier(0.34, 1.2, 0.64, 1) 4s forwards;
+}
+
+.arm-left {
+  left: 0;
+  transform: translateX(-100%) scaleX(0.6);
+  border-radius: 0 80% 80% 0 / 0 50% 50% 0;
+  background: linear-gradient(90deg, transparent 0%, rgba(255, 192, 203, 0.2) 30%, rgba(255, 182, 193, 0.5) 70%, rgba(255, 182, 193, 0.35) 100%);
+}
+
+.arm-right {
+  right: 0;
+  transform: translateX(100%) scaleX(0.6);
+  border-radius: 80% 0 0 80% / 50% 0 0 50%;
+  background: linear-gradient(90deg, rgba(255, 182, 193, 0.35) 0%, rgba(255, 182, 193, 0.5) 30%, rgba(255, 192, 203, 0.2) 70%, transparent 100%);
+}
+
+@keyframes armWrap {
+  0% {
+    opacity: 0;
+    transform: translateX(-100%) scaleX(0.5);
+  }
+  30% {
+    opacity: 0.6;
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0) scaleX(1);
+  }
+}
+
+.arm-right {
+  animation-name: armWrapRight;
+}
+
+@keyframes armWrapRight {
+  0% {
+    opacity: 0;
+    transform: translateX(100%) scaleX(0.5);
+  }
+  30% {
+    opacity: 0.6;
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0) scaleX(1);
+  }
+}
+
+/* Arms: gentle squeeze then live "holding" breath */
+.hug-arms.wrapped {
+  animation: squeeze 4s ease-in-out 28s;
+}
+
+.hug-arms.wrapped .arm-left {
+  animation: armWrap 22s cubic-bezier(0.34, 1.2, 0.64, 1) 4s forwards, armHold 2.8s ease-in-out 32s infinite;
+}
+
+.hug-arms.wrapped .arm-right {
+  animation: armWrapRight 22s cubic-bezier(0.34, 1.2, 0.64, 1) 4s forwards, armHold 2.8s ease-in-out 32s infinite;
+}
+
+@keyframes armHold {
+  0%, 100% { opacity: 1; filter: brightness(1); }
+  50% { opacity: 0.95; filter: brightness(1.08); }
+}
+
+@keyframes squeeze {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.02); }
+}
+
+.main {
+  position: relative;
+  z-index: 2;
+  max-width: 340px;
+  padding: 32px 28px;
+  opacity: 0;
+  animation: mainIn 1s ease-out 0.2s forwards;
+}
+
+.main.live {
+  animation: mainIn 1s ease-out 0.2s forwards, mainBreathe 4s ease-in-out 42s infinite;
+}
+
+@keyframes mainIn {
+  from { opacity: 0; transform: scale(0.96); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes mainBreathe {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.015); }
+}
+
+.badge {
+  display: inline-block;
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #b85c6c;
+  margin-bottom: 14px;
+  font-weight: 600;
+}
+
+.unique-line {
+  font-size: 1rem;
+  color: rgba(100, 55, 65, 0.85);
+  font-style: italic;
+  margin-bottom: 36px;
+  letter-spacing: 0.02em;
+  line-height: 1.5;
+}
+
+/* Two figures (male & female) that move into a hug */
+.hug-figures {
+  position: relative;
+  width: 200px;
+  height: 130px;
+  margin: 0 auto 32px;
+}
+
+.figure {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 72px;
+  height: 72px;
+  animation-duration: 22s;
+  animation-timing-function: cubic-bezier(0.34, 1.2, 0.64, 1);
+  animation-fill-mode: forwards;
+}
+
+.figure svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  filter: drop-shadow(0 4px 12px rgba(200, 100, 120, 0.3));
+}
+
+.figure-left {
+  left: 0;
+  animation-name: moveIntoHugLeft;
+  animation-delay: 5s;
+}
+
+.figure-right {
+  right: 0;
+  animation-name: moveIntoHugRight;
+  animation-delay: 5s;
+}
+
+.hug-figures.hugged .figure {
+  animation: figureBreathe 2.5s ease-in-out 0.5s infinite;
+}
+
+.hug-figures.hugged .figure-left {
+  animation: figureBreathe 2.5s ease-in-out 0.5s infinite, figureGlow 2.5s ease-in-out 0.5s infinite;
+}
+
+.hug-figures.hugged .figure-right {
+  animation: figureBreathe 2.5s ease-in-out 0.5s infinite, figureGlow 2.5s ease-in-out 0.5s infinite;
+}
+
+.hug-figures.hugged .figure svg {
+  filter: drop-shadow(0 4px 12px rgba(200, 100, 120, 0.3));
+}
+
+.hug-figures.hugged .figure-left svg,
+.hug-figures.hugged .figure-right svg {
+  animation: figureSvgGlow 2.5s ease-in-out 0.5s infinite;
+}
+
+@keyframes figureSvgGlow {
+  0%, 100% { filter: drop-shadow(0 4px 12px rgba(200, 100, 120, 0.3)); }
+  50% { filter: drop-shadow(0 4px 16px rgba(200, 100, 120, 0.4)) drop-shadow(0 0 12px rgba(255, 182, 193, 0.35)); }
+}
+
+@keyframes figureBreathe {
+  0%, 100% { transform: translateY(-50%) scale(1); }
+  50% { transform: translateY(-50%) scale(1.06); }
+}
+
+@keyframes figureGlow {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.95; }
+}
+
+@keyframes moveIntoHugLeft {
+  0% { left: 0; transform: translateY(-50%) scale(1); }
+  70% { left: 28px; transform: translateY(-50%) scale(1.06); }
+  100% { left: 32px; transform: translateY(-50%) scale(1); }
+}
+
+@keyframes moveIntoHugRight {
+  0% { right: 0; transform: translateY(-50%) scale(1); }
+  70% { right: 28px; transform: translateY(-50%) scale(1.06); }
+  100% { right: 32px; transform: translateY(-50%) scale(1); }
+}
+
+/* Heart glow – appears then lives with heartbeat pulse */
+.hug-glow {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 60px;
+  height: 60px;
+  background: radial-gradient(circle, rgba(255, 182, 193, 0.5) 0%, rgba(255, 182, 193, 0.15) 50%, transparent 70%);
+  border-radius: 50%;
+  opacity: 0;
+  animation: glowAppear 3s ease-out 26s forwards, glowHeartbeat 1.4s ease-in-out 38s infinite;
+  pointer-events: none;
+}
+
+@keyframes glowAppear {
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(0.3); }
+  100% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+}
+
+@keyframes glowHeartbeat {
+  0%, 100% { opacity: 0.85; transform: translate(-50%, -50%) scale(1); }
+  35% { opacity: 1; transform: translate(-50%, -50%) scale(1.15); }
+  50% { opacity: 0.9; transform: translate(-50%, -50%) scale(1.05); }
+  70% { opacity: 1; transform: translate(-50%, -50%) scale(1.12); }
+  85% { opacity: 0.9; transform: translate(-50%, -50%) scale(1.02); }
+}
+
+.hug-glow::after {
+  content: "💕";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 1.35rem;
+  opacity: 0.9;
+  animation: heartPop 1s ease-out 26s both, heartBeatLive 1.4s ease-in-out 38s infinite;
+}
+
+@keyframes heartPop {
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(0); }
+  70% { opacity: 1; transform: translate(-50%, -50%) scale(1.2); }
+  100% { opacity: 0.9; transform: translate(-50%, -50%) scale(1); }
+}
+
+@keyframes heartBeatLive {
+  0%, 100% { transform: translate(-50%, -50%) scale(1); }
+  35% { transform: translate(-50%, -50%) scale(1.2); }
+  50% { transform: translate(-50%, -50%) scale(1.05); }
+  70% { transform: translate(-50%, -50%) scale(1.15); }
+  85% { transform: translate(-50%, -50%) scale(1.02); }
+}
+
+.message-wrap {
+  opacity: 0;
+  animation: messageIn 3s ease-out 28s forwards;
+}
+
+.message {
+  font-size: 1.4rem;
+  line-height: 1.6;
+  color: #5c3a42;
+  padding: 0 8px;
+}
+
+.message .highlight {
+  display: block;
+  margin-top: 6px;
+  font-size: 1.5rem;
+  font-weight: 600;
+  background: linear-gradient(135deg, #b85c6c 0%, #8b4a55 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.message .heart-emoji {
+  font-size: 1.6rem;
+  display: inline-block;
+  animation: heartBeat 1.2s ease-in-out 36s infinite;
+  vertical-align: middle;
+}
+
+@keyframes heartBeat {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.15); }
+}
+
+.message-divider {
+  width: 48px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(184, 92, 108, 0.4), transparent);
+  margin: 16px auto 12px;
+  border: none;
+  border-radius: 1px;
+  opacity: 0;
+  animation: messageIn 1.5s ease-out 30s forwards;
+}
+
+@keyframes messageIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.footer-tag {
+  margin-top: 24px;
+  font-size: 0.88rem;
+  color: rgba(139, 74, 85, 0.7);
+  font-style: italic;
+  letter-spacing: 0.18em;
+  opacity: 0;
+  animation: messageIn 2s ease-out 34s forwards;
+}
+</style>
+</head>
+
+<body>
+
+<div class="hearts-bg" aria-hidden="true">
+  <span class="heart-float">💕</span>
+  <span class="heart-float">🤍</span>
+  <span class="heart-float">💗</span>
+  <span class="heart-float">💕</span>
+  <span class="heart-float">🤍</span>
+  <span class="heart-float">💗</span>
+  <span class="heart-float">💕</span>
+  <span class="heart-float">🤍</span>
+  <span class="heart-float">💗</span>
+  <span class="heart-float">💕</span>
+  <span class="heart-float">🤍</span>
+  <span class="heart-float">💗</span>
+</div>
+
+<div class="sparkles" aria-hidden="true">
+  <span class="sparkle"></span><span class="sparkle"></span><span class="sparkle"></span>
+  <span class="sparkle"></span><span class="sparkle"></span><span class="sparkle"></span>
+  <span class="sparkle"></span><span class="sparkle"></span><span class="sparkle"></span>
+  <span class="sparkle"></span><span class="sparkle"></span><span class="sparkle"></span>
+</div>
+
+<div class="hug-arms" id="hug-arms">
+  <div class="arm arm-left"></div>
+  <div class="arm arm-right"></div>
+</div>
+
+<div class="main" id="main-wrap">
+  <div class="badge">Hug Day</div>
+  <p class="unique-line">If distance disappeared for a moment…</p>
+
+  <div class="hug-figures" id="hug-figures">
+    <div class="hug-glow" aria-hidden="true"></div>
+    <div class="figure figure-left" aria-hidden="true" role="img" aria-label="Woman">
+      <svg viewBox="0 0 72 72" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="femaleGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" style="stop-color:#ffc0cb"/>
+            <stop offset="40%" style="stop-color:#ff9aab"/>
+            <stop offset="100%" style="stop-color:#e88a9a"/>
+          </linearGradient>
+        </defs>
+        <!-- hair (behind) -->
+        <path d="M20 20 Q18 30 22 46 Q26 60 36 66 Q46 60 50 46 Q54 30 52 20 Q48 14 36 12 Q24 14 20 20 Z" fill="url(#femaleGrad)" opacity="0.92"/>
+        <!-- head -->
+        <circle cx="36" cy="20" r="11" fill="url(#femaleGrad)"/>
+        <!-- neck -->
+        <path d="M32 31 L36 36 L40 31 Z" fill="url(#femaleGrad)"/>
+        <!-- torso / dress (stops at waist so legs stay visible) -->
+        <path d="M26 36 L28 50 L44 50 L46 36 Q36 42 26 36 Z" fill="url(#femaleGrad)"/>
+        <!-- left arm + hand (visible at side) -->
+        <path d="M26 38 L16 48 L14 56 L18 58 L26 48 L28 40 Z" fill="url(#femaleGrad)"/>
+        <!-- right arm + hand (wrapping around him for hug) -->
+        <path d="M46 38 Q52 36 62 38 Q72 40 72 46 Q72 52 66 54 L62 52 Q68 46 66 40 Q60 38 50 40 Z" fill="url(#femaleGrad)"/>
+        <!-- left leg (fully visible) -->
+        <path d="M28 50 L26 72 L34 72 L36 50 Z" fill="url(#femaleGrad)"/>
+        <!-- right leg (fully visible) -->
+        <path d="M38 50 L36 72 L44 72 L46 50 Z" fill="url(#femaleGrad)"/>
+      </svg>
+    </div>
+    <div class="figure figure-right" aria-hidden="true" role="img" aria-label="Man">
+      <svg viewBox="0 0 72 72" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="maleGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" style="stop-color:#ffb6c1"/>
+            <stop offset="40%" style="stop-color:#ff9aab"/>
+            <stop offset="100%" style="stop-color:#e88a9a"/>
+          </linearGradient>
+        </defs>
+        <!-- short hair -->
+        <ellipse cx="36" cy="14" rx="11" ry="5" fill="url(#maleGrad)"/>
+        <!-- head -->
+        <circle cx="36" cy="20" r="11" fill="url(#maleGrad)"/>
+        <!-- neck -->
+        <path d="M32 31 L36 36 L40 31 Z" fill="url(#maleGrad)"/>
+        <!-- torso (shirt, stops at waist) -->
+        <path d="M26 36 L28 50 L44 50 L46 36 Q36 41 26 36 Z" fill="url(#maleGrad)"/>
+        <!-- left arm + hand (wrapping around her for hug) -->
+        <path d="M26 38 Q20 36 10 38 Q0 40 0 46 Q0 52 6 54 L10 52 Q4 46 6 40 Q12 38 22 40 Z" fill="url(#maleGrad)"/>
+        <!-- right arm + hand (visible at side) -->
+        <path d="M46 38 L56 48 L58 56 L54 58 L46 48 L44 40 Z" fill="url(#maleGrad)"/>
+        <!-- left leg (fully visible) -->
+        <path d="M28 50 L26 72 L34 72 L36 50 Z" fill="url(#maleGrad)"/>
+        <!-- right leg (fully visible) -->
+        <path d="M38 50 L36 72 L44 72 L46 50 Z" fill="url(#maleGrad)"/>
+      </svg>
+    </div>
+  </div>
+
+  <div class="message-wrap">
+    <p class="message">
+      This would be my hug
+      <span class="heart-emoji" aria-hidden="true">🤍</span>
+    </p>
+    <hr class="message-divider" aria-hidden="true">
+    <p class="message">
+      <span class="highlight">Wrapping you in love</span>
+    </p>
+  </div>
+
+  <p class="footer-tag">Always here for you</p>
+</div>
+
+<script>
+(function() {
+  var arms = document.getElementById('hug-arms');
+  var figures = document.getElementById('hug-figures');
+  if (arms) {
+    setTimeout(function() {
+      arms.classList.add('wrapped');
+    }, 200);
+  }
+  if (figures) {
+    setTimeout(function() {
+      figures.classList.add('hugged');
+    }, 27000);
+  }
+  var main = document.getElementById('main-wrap');
+  if (main) {
+    setTimeout(function() {
+      main.classList.add('live');
+    }, 42000);
+  }
+})();
+</script>
+
+</body>
+</html>

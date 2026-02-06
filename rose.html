@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rose Day 🌹</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse 160% 140% at 50% -30%, rgba(255, 170, 190, 0.65), transparent 50%),
+    radial-gradient(ellipse 100% 70% at 50% 10%, rgba(255, 182, 193, 0.5), transparent),
+    radial-gradient(ellipse 100% 100% at 50% 50%, #ffd9e2, #ffb3c1),
+    radial-gradient(ellipse 130% 110% at 50% 115%, #ff9fb0, #ff7d94);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  overflow-x: hidden;
+  animation: pageIn 1s ease-out;
+  position: relative;
+}
+
+/* Soft vignette */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(ellipse 75% 65% at 50% 50%, transparent 55%, rgba(100, 30, 50, 0.08) 100%);
+  pointer-events: none;
+  z-index: 2;
+}
+
+@keyframes pageIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Floating petals background */
+.petals-bg {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.petal-float {
+  position: absolute;
+  font-size: 1.35rem;
+  opacity: 0.32;
+  animation: floatPetals 15s linear infinite;
+}
+
+.petal-float:nth-child(1) { left: 10%; top: 20%; animation-delay: 0s; animation-duration: 18s; }
+.petal-float:nth-child(2) { left: 25%; top: 80%; animation-delay: -4s; animation-duration: 14s; }
+.petal-float:nth-child(3) { left: 60%; top: 10%; animation-delay: -8s; animation-duration: 20s; }
+.petal-float:nth-child(4) { left: 80%; top: 60%; animation-delay: -2s; animation-duration: 16s; }
+.petal-float:nth-child(5) { left: 15%; top: 50%; animation-delay: -6s; animation-duration: 17s; }
+.petal-float:nth-child(6) { left: 70%; top: 85%; animation-delay: -10s; animation-duration: 19s; }
+.petal-float:nth-child(7) { left: 40%; top: 30%; animation-delay: -3s; animation-duration: 13s; }
+.petal-float:nth-child(8) { left: 90%; top: 25%; animation-delay: -7s; animation-duration: 15s; }
+.petal-float:nth-child(9) { left: 5%; top: 40%; animation-delay: -5s; animation-duration: 19s; }
+.petal-float:nth-child(10) { left: 35%; top: 70%; animation-delay: -1s; animation-duration: 15s; }
+.petal-float:nth-child(11) { left: 55%; top: 25%; animation-delay: -9s; animation-duration: 17s; }
+.petal-float:nth-child(12) { left: 75%; top: 45%; animation-delay: -3s; animation-duration: 14s; }
+.petal-float:nth-child(13) { left: 20%; top: 15%; animation-delay: -6s; animation-duration: 20s; }
+.petal-float:nth-child(14) { left: 45%; top: 85%; animation-delay: -2s; animation-duration: 16s; }
+.petal-float:nth-child(15) { left: 65%; top: 55%; animation-delay: -7s; animation-duration: 18s; }
+.petal-float:nth-child(16) { left: 95%; top: 65%; animation-delay: -4s; animation-duration: 13s; }
+
+@keyframes floatPetals {
+  0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+  10% { opacity: 0.28; }
+  90% { opacity: 0.18; }
+  100% { transform: translateY(-20vh) rotate(360deg); opacity: 0; }
+}
+
+/* Sparkles */
+.sparkle {
+  position: absolute;
+  font-size: 0.9rem;
+  opacity: 0;
+  animation: twinkle 2.5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.sparkle:nth-child(17) { left: 15%; top: 15%; animation-delay: 0s; }
+.sparkle:nth-child(18) { left: 88%; top: 22%; animation-delay: 0.5s; }
+.sparkle:nth-child(19) { left: 22%; top: 75%; animation-delay: 1s; }
+.sparkle:nth-child(20) { left: 82%; top: 70%; animation-delay: 0.3s; }
+.sparkle:nth-child(21) { left: 50%; top: 12%; animation-delay: 0.8s; }
+.sparkle:nth-child(22) { left: 8%; top: 50%; animation-delay: 0.2s; }
+.sparkle:nth-child(23) { left: 92%; top: 55%; animation-delay: 0.6s; }
+.sparkle:nth-child(24) { left: 45%; top: 88%; animation-delay: 0.4s; }
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0; transform: scale(0.7); }
+  50% { opacity: 0.85; transform: scale(1.1); }
+}
+
+.sparkle { font-size: 1rem; }
+
+.main-content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  width: 100%;
+  padding: 24px 20px 32px;
+  box-sizing: border-box;
+}
+
+/* Header */
+.page-header {
+  text-align: center;
+  margin-bottom: 8px;
+  opacity: 0;
+  animation: fadeInDown 1s ease-out 0.3s forwards;
+}
+
+.page-header .badge {
+  display: inline-block;
+  font-size: 0.78rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: #a83d5a;
+  margin-bottom: 8px;
+  font-weight: 600;
+  padding: 6px 14px;
+  background: linear-gradient(135deg, rgba(255, 230, 238, 0.9), rgba(255, 210, 225, 0.7));
+  border-radius: 24px;
+  border: 1px solid rgba(200, 100, 130, 0.25);
+  box-shadow: 0 2px 8px rgba(139, 45, 70, 0.08);
+}
+
+.page-header h1 {
+  font-size: 2.35rem;
+  font-weight: 600;
+  margin: 0;
+  letter-spacing: 0.04em;
+  background: linear-gradient(135deg, #8b2942 0%, #b83a5c 40%, #7a1f38 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  color: #8b2942;
+}
+
+.page-header .for-you {
+  font-size: 1.1rem;
+  font-style: italic;
+  color: #9b4060;
+  margin-top: 6px;
+  letter-spacing: 0.1em;
+}
+
+@keyframes fadeInDown {
+  from { opacity: 0; transform: translateY(-12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.flowers-scene {
+  position: relative;
+  width: 100%;
+  height: 36vh;
+  min-height: 260px;
+  max-height: 380px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Bouquet - full width SVG; small roses open over 15s like main rose */
+.roses-bouquet {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+}
+
+.roses-bouquet use {
+  filter: drop-shadow(0 2px 6px rgba(139, 0, 0, 0.15));
+  opacity: 0;
+  animation: bloomOpen 1.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+/* Stagger small roses over 15s (31 use elements; defs is 1st child) */
+.roses-bouquet use:nth-child(2) { animation-delay: 0s; }
+.roses-bouquet use:nth-child(3) { animation-delay: 0.45s; }
+.roses-bouquet use:nth-child(4) { animation-delay: 0.9s; }
+.roses-bouquet use:nth-child(5) { animation-delay: 1.35s; }
+.roses-bouquet use:nth-child(6) { animation-delay: 1.8s; }
+.roses-bouquet use:nth-child(7) { animation-delay: 2.25s; }
+.roses-bouquet use:nth-child(8) { animation-delay: 2.7s; }
+.roses-bouquet use:nth-child(9) { animation-delay: 3.15s; }
+.roses-bouquet use:nth-child(10) { animation-delay: 3.6s; }
+.roses-bouquet use:nth-child(11) { animation-delay: 4.05s; }
+.roses-bouquet use:nth-child(12) { animation-delay: 4.5s; }
+.roses-bouquet use:nth-child(13) { animation-delay: 4.95s; }
+.roses-bouquet use:nth-child(14) { animation-delay: 5.4s; }
+.roses-bouquet use:nth-child(15) { animation-delay: 5.85s; }
+.roses-bouquet use:nth-child(16) { animation-delay: 6.3s; }
+.roses-bouquet use:nth-child(17) { animation-delay: 6.75s; }
+.roses-bouquet use:nth-child(18) { animation-delay: 7.2s; }
+.roses-bouquet use:nth-child(19) { animation-delay: 7.65s; }
+.roses-bouquet use:nth-child(20) { animation-delay: 8.1s; }
+.roses-bouquet use:nth-child(21) { animation-delay: 8.55s; }
+.roses-bouquet use:nth-child(22) { animation-delay: 9s; }
+.roses-bouquet use:nth-child(23) { animation-delay: 9.45s; }
+.roses-bouquet use:nth-child(24) { animation-delay: 9.9s; }
+.roses-bouquet use:nth-child(25) { animation-delay: 10.35s; }
+.roses-bouquet use:nth-child(26) { animation-delay: 10.8s; }
+.roses-bouquet use:nth-child(27) { animation-delay: 11.25s; }
+.roses-bouquet use:nth-child(28) { animation-delay: 11.7s; }
+.roses-bouquet use:nth-child(29) { animation-delay: 12.15s; }
+.roses-bouquet use:nth-child(30) { animation-delay: 12.6s; }
+.roses-bouquet use:nth-child(31) { animation-delay: 13.05s; }
+.roses-bouquet use:nth-child(32) { animation-delay: 13.5s; }
+
+.rose-container {
+  position: relative;
+  animation: breathe 4s infinite ease-in-out;
+  z-index: 2;
+}
+
+.rose-container::before {
+  content: "";
+  position: absolute;
+  width: 220px;
+  height: 220px;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(circle, rgba(220, 20, 60, 0.18) 0%, rgba(255, 182, 193, 0.12) 40%, transparent 70%);
+  border-radius: 50%;
+  pointer-events: none;
+  animation: glowPulse 5s ease-in-out infinite;
+}
+
+@keyframes glowPulse {
+  0%, 100% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+  50% { opacity: 0.85; transform: translate(-50%, -50%) scale(1.05); }
+}
+
+.rose-wrap svg {
+  display: block;
+  width: 200px;
+  height: 220px;
+  position: relative;
+  z-index: 1;
+  filter: drop-shadow(0 8px 20px rgba(139, 0, 0, 0.22)) drop-shadow(0 4px 12px rgba(0, 0, 0, 0.06));
+}
+
+/* Main rose: 15s full open animation */
+.rose-wrap .petal {
+  opacity: 0;
+  animation: bloomOpen 1.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+.rose-wrap .petal:nth-child(1) { animation-delay: 0s; }
+.rose-wrap .petal:nth-child(2) { animation-delay: 1.15s; }
+.rose-wrap .petal:nth-child(3) { animation-delay: 2.3s; }
+.rose-wrap .petal:nth-child(4) { animation-delay: 3.45s; }
+.rose-wrap .petal:nth-child(5) { animation-delay: 4.6s; }
+.rose-wrap .petal:nth-child(6) { animation-delay: 5.75s; }
+.rose-wrap .petal:nth-child(7) { animation-delay: 6.9s; }
+.rose-wrap .petal:nth-child(8) { animation-delay: 8.05s; }
+.rose-wrap .petal:nth-child(9) { animation-delay: 9.2s; }
+.rose-wrap .petal:nth-child(10) { animation-delay: 10.35s; }
+.rose-wrap .petal:nth-child(11) { animation-delay: 11.5s; }
+.rose-wrap .petal:nth-child(12) { animation-delay: 12.65s; }
+.rose-wrap .leaf { opacity: 0; animation: bloomOpen 1.5s ease-out forwards; animation-delay: 13.5s; }
+
+@keyframes bloom {
+  to { opacity: 1; }
+}
+
+@keyframes bloomOpen {
+  to { opacity: 1; }
+}
+
+@keyframes breathe {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.04); }
+}
+
+.quote-block {
+  margin-top: 28px;
+  padding: 0 24px;
+  max-width: 360px;
+  text-align: center;
+  opacity: 0;
+  animation: fadeIn 1.8s ease-out 1.4s forwards;
+}
+
+#text {
+  font-size: 1.5rem;
+  line-height: 1.6;
+  color: #3d1222;
+  text-shadow: 0 1px 3px rgba(255, 255, 255, 0.7);
+  letter-spacing: 0.025em;
+  font-weight: 400;
+}
+
+.quote-block .divider {
+  width: 56px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(180, 60, 90, 0.5), transparent);
+  margin: 18px auto 12px;
+  border: none;
+  border-radius: 1px;
+}
+
+.quote-block .rose-emoji {
+  font-size: 1.4rem;
+  margin-top: 6px;
+  display: inline-block;
+  animation: pulse 2.8s ease-in-out infinite;
+  filter: drop-shadow(0 1px 2px rgba(139, 0, 0, 0.2));
+}
+
+.quote-hearts {
+  margin-top: 10px;
+  font-size: 0.85rem;
+  letter-spacing: 0.4em;
+  color: rgba(139, 41, 66, 0.5);
+  animation: fadeIn 1s ease-out 2s forwards;
+  opacity: 0;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.9; transform: scale(1.08); }
+}
+
+@keyframes fadeIn {
+  to { opacity: 1; }
+}
+
+/* Bottom touch */
+.footer-tag {
+  margin-top: 24px;
+  font-size: 0.95rem;
+  color: rgba(92, 26, 46, 0.75);
+  letter-spacing: 0.2em;
+  opacity: 0;
+  animation: fadeIn 1.2s ease-out 2.2s forwards;
+  font-style: italic;
+}
+
+/* Special line - first of seven */
+.special-line {
+  font-size: 0.95rem;
+  font-style: italic;
+  color: rgba(139, 41, 66, 0.75);
+  letter-spacing: 0.12em;
+  margin-top: 8px;
+  opacity: 0;
+  animation: fadeIn 1.2s ease-out 0.8s forwards;
+}
+
+/* Falling rose petals - real petal shapes */
+.falling-petals {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.falling-petal {
+  position: absolute;
+  width: 12px;
+  height: 18px;
+  background: linear-gradient(135deg, #e8a0b0, #c45c7a);
+  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+  opacity: 0.5;
+  animation: fallPetal 12s linear infinite;
+  top: -30px;
+  animation-delay: 0s !important; /* all 150 petals start falling at the same time */
+}
+
+.falling-petal:nth-child(1) { left: 5%; animation-duration: 14s; width: 10px; height: 16px; opacity: 0.4; }
+.falling-petal:nth-child(2) { left: 18%; animation-delay: 2s; animation-duration: 16s; }
+.falling-petal:nth-child(3) { left: 35%; animation-delay: 4s; animation-duration: 13s; width: 14px; height: 20px; }
+.falling-petal:nth-child(4) { left: 52%; animation-delay: 1s; animation-duration: 15s; opacity: 0.45; }
+.falling-petal:nth-child(5) { left: 68%; animation-delay: 3s; animation-duration: 17s; width: 11px; height: 17px; }
+.falling-petal:nth-child(6) { left: 82%; animation-delay: 5s; animation-duration: 14s; }
+.falling-petal:nth-child(7) { left: 92%; animation-delay: 0.5s; animation-duration: 18s; width: 9px; height: 14px; opacity: 0.35; }
+.falling-petal:nth-child(8) { left: 25%; animation-delay: 6s; animation-duration: 15s; }
+.falling-petal:nth-child(9) { left: 75%; animation-delay: 2.5s; animation-duration: 16s; }
+.falling-petal:nth-child(10) { left: 45%; animation-delay: 3.5s; animation-duration: 13s; width: 13px; height: 19px; }
+.falling-petal:nth-child(11) { left: 10%; animation-delay: 1.5s; animation-duration: 19s; width: 9px; height: 14px; opacity: 0.35; }
+.falling-petal:nth-child(12) { left: 28%; animation-delay: 7s; animation-duration: 14s; }
+.falling-petal:nth-child(13) { left: 42%; animation-delay: 0.3s; animation-duration: 16s; width: 11px; height: 17px; }
+.falling-petal:nth-child(14) { left: 58%; animation-delay: 4.5s; animation-duration: 15s; opacity: 0.45; }
+.falling-petal:nth-child(15) { left: 72%; animation-delay: 2.2s; animation-duration: 17s; width: 10px; height: 15px; }
+.falling-petal:nth-child(16) { left: 88%; animation-delay: 5.5s; animation-duration: 13s; }
+.falling-petal:nth-child(17) { left: 3%; animation-delay: 3.2s; animation-duration: 18s; width: 12px; height: 18px; opacity: 0.4; }
+.falling-petal:nth-child(18) { left: 15%; animation-delay: 6.5s; animation-duration: 14s; }
+.falling-petal:nth-child(19) { left: 32%; animation-delay: 1.2s; animation-duration: 20s; width: 8px; height: 12px; opacity: 0.35; }
+.falling-petal:nth-child(20) { left: 48%; animation-delay: 4s; animation-duration: 15s; }
+.falling-petal:nth-child(21) { left: 62%; animation-delay: 7.2s; animation-duration: 16s; width: 13px; height: 19px; }
+.falling-petal:nth-child(22) { left: 78%; animation-delay: 0.8s; animation-duration: 14s; opacity: 0.4; }
+.falling-petal:nth-child(23) { left: 95%; animation-delay: 3.8s; animation-duration: 17s; width: 10px; height: 16px; }
+.falling-petal:nth-child(24) { left: 8%; animation-delay: 5.2s; animation-duration: 13s; }
+.falling-petal:nth-child(25) { left: 22%; animation-delay: 2.8s; animation-duration: 19s; width: 11px; height: 17px; opacity: 0.45; }
+.falling-petal:nth-child(26) { left: 38%; animation-delay: 6.8s; animation-duration: 15s; }
+.falling-petal:nth-child(27) { left: 55%; animation-delay: 1.8s; animation-duration: 18s; width: 9px; height: 14px; }
+.falling-petal:nth-child(28) { left: 65%; animation-delay: 4.2s; animation-duration: 14s; opacity: 0.35; }
+.falling-petal:nth-child(29) { left: 85%; animation-delay: 7.5s; animation-duration: 16s; width: 12px; height: 18px; }
+.falling-petal:nth-child(30) { left: 12%; animation-delay: 0.6s; animation-duration: 17s; }
+.falling-petal:nth-child(31) { left: 7%; animation-delay: 4.8s; animation-duration: 15s; width: 9px; height: 14px; opacity: 0.38; }
+.falling-petal:nth-child(32) { left: 20%; animation-delay: 1.1s; animation-duration: 18s; }
+.falling-petal:nth-child(33) { left: 36%; animation-delay: 6.2s; animation-duration: 14s; width: 11px; height: 17px; }
+.falling-petal:nth-child(34) { left: 50%; animation-delay: 2.5s; animation-duration: 19s; opacity: 0.42; }
+.falling-petal:nth-child(35) { left: 64%; animation-delay: 5.8s; animation-duration: 13s; width: 10px; height: 15px; }
+.falling-petal:nth-child(36) { left: 80%; animation-delay: 0.2s; animation-duration: 17s; opacity: 0.35; }
+.falling-petal:nth-child(37) { left: 2%; animation-delay: 7.3s; animation-duration: 16s; width: 12px; height: 18px; }
+.falling-petal:nth-child(38) { left: 24%; animation-delay: 3.6s; animation-duration: 15s; }
+.falling-petal:nth-child(39) { left: 40%; animation-delay: 5.5s; animation-duration: 20s; width: 8px; height: 12px; opacity: 0.35; }
+.falling-petal:nth-child(40) { left: 54%; animation-delay: 1.9s; animation-duration: 14s; }
+.falling-petal:nth-child(41) { left: 70%; animation-delay: 6.8s; animation-duration: 18s; width: 11px; height: 16px; opacity: 0.45; }
+.falling-petal:nth-child(42) { left: 86%; animation-delay: 2.2s; animation-duration: 15s; }
+.falling-petal:nth-child(43) { left: 6%; animation-delay: 4.4s; animation-duration: 16s; opacity: 0.4; }
+.falling-petal:nth-child(44) { left: 30%; animation-delay: 7.8s; animation-duration: 13s; width: 10px; height: 15px; }
+.falling-petal:nth-child(45) { left: 46%; animation-delay: 0.9s; animation-duration: 17s; }
+.falling-petal:nth-child(46) { left: 60%; animation-delay: 3.3s; animation-duration: 19s; width: 9px; height: 14px; opacity: 0.38; }
+.falling-petal:nth-child(47) { left: 74%; animation-delay: 5.6s; animation-duration: 14s; }
+.falling-petal:nth-child(48) { left: 90%; animation-delay: 1.4s; animation-duration: 18s; width: 11px; height: 17px; }
+.falling-petal:nth-child(49) { left: 14%; animation-delay: 6.4s; animation-duration: 15s; opacity: 0.42; }
+.falling-petal:nth-child(50) { left: 44%; animation-delay: 2.8s; animation-duration: 16s; width: 12px; height: 18px; }
+.falling-petal:nth-child(51) { left: 66%; animation-delay: 4.6s; animation-duration: 13s; opacity: 0.35; }
+.falling-petal:nth-child(52) { left: 98%; animation-delay: 7.1s; animation-duration: 17s; width: 9px; height: 14px; }
+.falling-petal:nth-child(53) { left: 4%; animation-delay: 3.9s; animation-duration: 19s; }
+.falling-petal:nth-child(54) { left: 26%; animation-delay: 0.5s; animation-duration: 14s; width: 10px; height: 16px; opacity: 0.4; }
+.falling-petal:nth-child(55) { left: 52%; animation-delay: 5.1s; animation-duration: 18s; }
+.falling-petal:nth-child(56) { left: 76%; animation-delay: 2.7s; animation-duration: 15s; opacity: 0.45; width: 11px; height: 17px; }
+.falling-petal:nth-child(57) { left: 18%; animation-delay: 6.1s; animation-duration: 16s; }
+.falling-petal:nth-child(58) { left: 34%; animation-delay: 1.7s; animation-duration: 20s; width: 8px; height: 13px; opacity: 0.35; }
+.falling-petal:nth-child(59) { left: 56%; animation-delay: 4.3s; animation-duration: 17s; }
+.falling-petal:nth-child(60) { left: 84%; animation-delay: 7.6s; animation-duration: 14s; width: 12px; height: 18px; opacity: 0.4; }
+.falling-petal:nth-child(61) { left: 1%; animation-delay: 0.2s; animation-duration: 15s; width: 9px; height: 14px; opacity: 0.38; }
+.falling-petal:nth-child(62) { left: 11%; animation-delay: 2.1s; animation-duration: 17s; }
+.falling-petal:nth-child(63) { left: 21%; animation-delay: 4s; animation-duration: 13s; width: 11px; height: 17px; }
+.falling-petal:nth-child(64) { left: 31%; animation-delay: 5.9s; animation-duration: 19s; opacity: 0.42; }
+.falling-petal:nth-child(65) { left: 41%; animation-delay: 0.8s; animation-duration: 14s; width: 10px; height: 15px; }
+.falling-petal:nth-child(66) { left: 51%; animation-delay: 2.7s; animation-duration: 16s; opacity: 0.4; }
+.falling-petal:nth-child(67) { left: 61%; animation-delay: 4.6s; animation-duration: 18s; width: 12px; height: 18px; }
+.falling-petal:nth-child(68) { left: 71%; animation-delay: 6.5s; animation-duration: 12s; opacity: 0.35; }
+.falling-petal:nth-child(69) { left: 81%; animation-delay: 1.4s; animation-duration: 15s; width: 9px; height: 14px; }
+.falling-petal:nth-child(70) { left: 91%; animation-delay: 3.3s; animation-duration: 17s; opacity: 0.45; }
+.falling-petal:nth-child(71) { left: 4%; animation-delay: 5.2s; animation-duration: 13s; width: 13px; height: 19px; }
+.falling-petal:nth-child(72) { left: 14%; animation-delay: 7.1s; animation-duration: 19s; opacity: 0.38; }
+.falling-petal:nth-child(73) { left: 24%; animation-delay: 0.5s; animation-duration: 14s; }
+.falling-petal:nth-child(74) { left: 34%; animation-delay: 2.4s; animation-duration: 16s; width: 10px; height: 16px; opacity: 0.4; }
+.falling-petal:nth-child(75) { left: 44%; animation-delay: 4.3s; animation-duration: 18s; }
+.falling-petal:nth-child(76) { left: 54%; animation-delay: 6.2s; animation-duration: 12s; width: 11px; height: 17px; opacity: 0.35; }
+.falling-petal:nth-child(77) { left: 64%; animation-delay: 1.1s; animation-duration: 15s; }
+.falling-petal:nth-child(78) { left: 74%; animation-delay: 3s; animation-duration: 17s; width: 9px; height: 14px; opacity: 0.42; }
+.falling-petal:nth-child(79) { left: 84%; animation-delay: 4.9s; animation-duration: 13s; }
+.falling-petal:nth-child(80) { left: 94%; animation-delay: 6.8s; animation-duration: 19s; width: 12px; height: 18px; opacity: 0.38; }
+.falling-petal:nth-child(81) { left: 6%; animation-delay: 0.7s; animation-duration: 14s; opacity: 0.4; }
+.falling-petal:nth-child(82) { left: 16%; animation-delay: 2.6s; animation-duration: 16s; width: 10px; height: 15px; }
+.falling-petal:nth-child(83) { left: 26%; animation-delay: 4.5s; animation-duration: 18s; }
+.falling-petal:nth-child(84) { left: 36%; animation-delay: 6.4s; animation-duration: 12s; width: 11px; height: 17px; opacity: 0.35; }
+.falling-petal:nth-child(85) { left: 46%; animation-delay: 1.3s; animation-duration: 15s; opacity: 0.45; }
+.falling-petal:nth-child(86) { left: 56%; animation-delay: 3.2s; animation-duration: 17s; width: 9px; height: 14px; }
+.falling-petal:nth-child(87) { left: 66%; animation-delay: 5.1s; animation-duration: 13s; }
+.falling-petal:nth-child(88) { left: 76%; animation-delay: 7s; animation-duration: 19s; width: 12px; height: 18px; opacity: 0.38; }
+.falling-petal:nth-child(89) { left: 86%; animation-delay: 0.4s; animation-duration: 14s; }
+.falling-petal:nth-child(90) { left: 96%; animation-delay: 2.3s; animation-duration: 16s; width: 10px; height: 16px; opacity: 0.4; }
+.falling-petal:nth-child(91) { left: 2%; animation-delay: 4.2s; animation-duration: 18s; opacity: 0.35; }
+.falling-petal:nth-child(92) { left: 12%; animation-delay: 6.1s; animation-duration: 12s; width: 11px; height: 17px; }
+.falling-petal:nth-child(93) { left: 22%; animation-delay: 0.9s; animation-duration: 15s; }
+.falling-petal:nth-child(94) { left: 32%; animation-delay: 2.8s; animation-duration: 17s; width: 9px; height: 14px; opacity: 0.42; }
+.falling-petal:nth-child(95) { left: 42%; animation-delay: 4.7s; animation-duration: 13s; }
+.falling-petal:nth-child(96) { left: 52%; animation-delay: 6.6s; animation-duration: 19s; width: 12px; height: 18px; opacity: 0.38; }
+.falling-petal:nth-child(97) { left: 62%; animation-delay: 1.5s; animation-duration: 14s; }
+.falling-petal:nth-child(98) { left: 72%; animation-delay: 3.4s; animation-duration: 16s; width: 10px; height: 15px; opacity: 0.4; }
+.falling-petal:nth-child(99) { left: 82%; animation-delay: 5.3s; animation-duration: 18s; }
+.falling-petal:nth-child(100) { left: 92%; animation-delay: 7.2s; animation-duration: 12s; width: 11px; height: 17px; opacity: 0.35; }
+.falling-petal:nth-child(101) { left: 3%; animation-delay: 0.1s; animation-duration: 15s; opacity: 0.45; }
+.falling-petal:nth-child(102) { left: 13%; animation-delay: 2s; animation-duration: 17s; width: 9px; height: 14px; }
+.falling-petal:nth-child(103) { left: 23%; animation-delay: 3.9s; animation-duration: 13s; }
+.falling-petal:nth-child(104) { left: 33%; animation-delay: 5.8s; animation-duration: 19s; width: 12px; height: 18px; opacity: 0.38; }
+.falling-petal:nth-child(105) { left: 43%; animation-delay: 7.7s; animation-duration: 14s; }
+.falling-petal:nth-child(106) { left: 53%; animation-delay: 0.6s; animation-duration: 16s; width: 10px; height: 16px; opacity: 0.4; }
+.falling-petal:nth-child(107) { left: 63%; animation-delay: 2.5s; animation-duration: 18s; }
+.falling-petal:nth-child(108) { left: 73%; animation-delay: 4.4s; animation-duration: 12s; opacity: 0.35; }
+.falling-petal:nth-child(109) { left: 83%; animation-delay: 6.3s; animation-duration: 15s; width: 11px; height: 17px; }
+.falling-petal:nth-child(110) { left: 93%; animation-delay: 1.2s; animation-duration: 17s; opacity: 0.42; }
+.falling-petal:nth-child(111) { left: 5%; animation-delay: 3.1s; animation-duration: 13s; width: 9px; height: 14px; }
+.falling-petal:nth-child(112) { left: 15%; animation-delay: 5s; animation-duration: 19s; opacity: 0.38; }
+.falling-petal:nth-child(113) { left: 25%; animation-delay: 6.9s; animation-duration: 14s; }
+.falling-petal:nth-child(114) { left: 35%; animation-delay: 0.3s; animation-duration: 16s; width: 12px; height: 18px; opacity: 0.4; }
+.falling-petal:nth-child(115) { left: 45%; animation-delay: 2.2s; animation-duration: 18s; }
+.falling-petal:nth-child(116) { left: 55%; animation-delay: 4.1s; animation-duration: 12s; width: 10px; height: 15px; opacity: 0.35; }
+.falling-petal:nth-child(117) { left: 65%; animation-delay: 6s; animation-duration: 15s; }
+.falling-petal:nth-child(118) { left: 75%; animation-delay: 7.9s; animation-duration: 17s; width: 11px; height: 17px; opacity: 0.45; }
+.falling-petal:nth-child(119) { left: 85%; animation-delay: 0.8s; animation-duration: 13s; }
+.falling-petal:nth-child(120) { left: 95%; animation-delay: 2.7s; animation-duration: 19s; width: 9px; height: 14px; opacity: 0.38; }
+.falling-petal:nth-child(121) { left: 7%; animation-delay: 4.6s; animation-duration: 14s; }
+.falling-petal:nth-child(122) { left: 17%; animation-delay: 6.5s; animation-duration: 16s; width: 12px; height: 18px; opacity: 0.4; }
+.falling-petal:nth-child(123) { left: 27%; animation-delay: 1.4s; animation-duration: 18s; }
+.falling-petal:nth-child(124) { left: 37%; animation-delay: 3.3s; animation-duration: 12s; width: 10px; height: 16px; opacity: 0.35; }
+.falling-petal:nth-child(125) { left: 47%; animation-delay: 5.2s; animation-duration: 15s; }
+.falling-petal:nth-child(126) { left: 57%; animation-delay: 7.1s; animation-duration: 17s; width: 11px; height: 17px; opacity: 0.42; }
+.falling-petal:nth-child(127) { left: 67%; animation-delay: 0.5s; animation-duration: 13s; }
+.falling-petal:nth-child(128) { left: 77%; animation-delay: 2.4s; animation-duration: 19s; width: 9px; height: 14px; opacity: 0.38; }
+.falling-petal:nth-child(129) { left: 87%; animation-delay: 4.3s; animation-duration: 14s; }
+.falling-petal:nth-child(130) { left: 97%; animation-delay: 6.2s; animation-duration: 16s; width: 12px; height: 18px; opacity: 0.4; }
+.falling-petal:nth-child(131) { left: 9%; animation-delay: 1.1s; animation-duration: 18s; opacity: 0.35; }
+.falling-petal:nth-child(132) { left: 19%; animation-delay: 3s; animation-duration: 12s; width: 10px; height: 15px; }
+.falling-petal:nth-child(133) { left: 29%; animation-delay: 4.9s; animation-duration: 15s; }
+.falling-petal:nth-child(134) { left: 39%; animation-delay: 6.8s; animation-duration: 17s; width: 11px; height: 17px; opacity: 0.45; }
+.falling-petal:nth-child(135) { left: 49%; animation-delay: 0.2s; animation-duration: 13s; }
+.falling-petal:nth-child(136) { left: 59%; animation-delay: 2.1s; animation-duration: 19s; width: 9px; height: 14px; opacity: 0.38; }
+.falling-petal:nth-child(137) { left: 69%; animation-delay: 4s; animation-duration: 14s; }
+.falling-petal:nth-child(138) { left: 79%; animation-delay: 5.9s; animation-duration: 16s; width: 12px; height: 18px; opacity: 0.4; }
+.falling-petal:nth-child(139) { left: 89%; animation-delay: 7.8s; animation-duration: 18s; }
+.falling-petal:nth-child(140) { left: 99%; animation-delay: 0.7s; animation-duration: 12s; width: 10px; height: 16px; opacity: 0.35; }
+.falling-petal:nth-child(141) { left: 4%; animation-delay: 2.6s; animation-duration: 15s; }
+.falling-petal:nth-child(142) { left: 18%; animation-delay: 4.5s; animation-duration: 17s; width: 11px; height: 17px; opacity: 0.42; }
+.falling-petal:nth-child(143) { left: 28%; animation-delay: 6.4s; animation-duration: 13s; }
+.falling-petal:nth-child(144) { left: 38%; animation-delay: 1.3s; animation-duration: 19s; width: 9px; height: 14px; opacity: 0.38; }
+.falling-petal:nth-child(145) { left: 48%; animation-delay: 3.2s; animation-duration: 14s; }
+.falling-petal:nth-child(146) { left: 58%; animation-delay: 5.1s; animation-duration: 16s; width: 12px; height: 18px; opacity: 0.4; }
+.falling-petal:nth-child(147) { left: 68%; animation-delay: 7s; animation-duration: 18s; }
+.falling-petal:nth-child(148) { left: 78%; animation-delay: 0.4s; animation-duration: 12s; width: 10px; height: 15px; opacity: 0.35; }
+.falling-petal:nth-child(149) { left: 88%; animation-delay: 2.3s; animation-duration: 15s; }
+.falling-petal:nth-child(150) { left: 98%; animation-delay: 4.2s; animation-duration: 17s; width: 11px; height: 17px; opacity: 0.45; }
+
+@keyframes fallPetal {
+  0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+  5% { opacity: 0.5; }
+  95% { opacity: 0.3; }
+  100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+}
+
+/* Tap the rose - secret message */
+.rose-container {
+  cursor: pointer;
+}
+
+.secret-msg {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 1.8rem;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 10;
+  transition: opacity 0.3s ease;
+}
+
+.secret-msg.show {
+  animation: secretPop 1.5s ease-out forwards;
+}
+
+@keyframes secretPop {
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(0.5); }
+  30% { opacity: 1; transform: translate(-50%, -50%) scale(1.2); }
+  100% { opacity: 0; transform: translate(-50%, -60%) scale(1); }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Falling rose petals (~150) -->
+<div class="falling-petals" aria-hidden="true">
+  <span class="falling-petal"></span><span class="falling-petal"></span><span class="falling-petal"></span><span class="falling-petal"></span><span class="falling-petal"></span>
+  <span class="falling-petal"></span><span class="falling-petal"></span><span class="falling-petal"></span><span class="falling-petal"></span><span class="falling-petal"></span>
+  <span class="falling-petal"></span><span class="falling-petal"></span><span class="falling-petal"></span><span class="falling-petal"></span><span class="falling-petal"></span>
+  <span class="falling-petal"></span><span class="falling-petal"></span><span class="falling-petal"></span><span class="falling-petal"></span><span class="falling-petal"></span>
+  <span class="falling-petal"></span><span class="falling-petal"></span><span class="falling-petal"></span><span class="falling-petal"></span><span class="falling-petal"></span>
+  <span class="falling-petal"></span><span class="falling-petal"></span><span class="falling-petal"></span><span class="falling-petal"></span><span class="falling-petal"></span>
+  <span class="falling-petal"></span><span class="falling-petal"></span><span class="falling-petal"></span><span class="falling-petal"></span><span class="falling-petal"></span>
+  <span class="falling-petal"></span><span class="falling-petal"></span><span class="falling-petal"></span><span class="falling-petal"></span><span class="falling-petal"></span>
+  <span class="falling-petal"></span><span class="falling-petal"></span><span class="falling-petal"></span><span class="falling-petal"></span><span class="falling-petal"></span>
+  <span class="falling-petal"></span><span class="falling-petal"></span><span class="falling-petal"></span><span class="falling-petal"></span><span class="falling-petal"></span>
+  <span class="falling-petal"></span><span class="falling-petal"></span><span class="falling-petal"></span><span class="falling-petal"></span><span class="falling-petal"></span>
+  <span class="falling-petal"></span><span class="falling-petal"></span><span class="falling-petal"></span><span class="falling-petal"></span><span class="falling-petal"></span>
+  <span class="falling-petal"></span><span class="falling-petal"></span><span class="falling-petal"></span><span class="falling-petal"></span><span class="falling-petal"></span>
+  <span class="falling-petal"></span><span class="falling-petal"></span><span class="falling-petal"></span><span class="falling-petal"></span><span class="falling-petal"></span>
+  <span class="falling-petal"></span><span class="falling-petal"></span><span class="falling-petal"></span><span class="falling-petal"></span><span class="falling-petal"></span>
+  <span class="falling-petal"></span><span class="falling-petal"></span><span class="falling-petal"></span><span class="falling-petal"></span><span class="falling-petal"></span>
+  <span class="falling-petal"></span><span class="falling-petal"></span><span class="falling-petal"></span><span class="falling-petal"></span><span class="falling-petal"></span>
+  <span class="falling-petal"></span><span class="falling-petal"></span><span class="falling-petal"></span><span class="falling-petal"></span><span class="falling-petal"></span>
+  <span class="falling-petal"></span><span class="falling-petal"></span><span class="falling-petal"></span><span class="falling-petal"></span><span class="falling-petal"></span>
+  <span class="falling-petal"></span><span class="falling-petal"></span><span class="falling-petal"></span><span class="falling-petal"></span><span class="falling-petal"></span>
+  <span class="falling-petal"></span><span class="falling-petal"></span><span class="falling-petal"></span><span class="falling-petal"></span><span class="falling-petal"></span>
+  <span class="falling-petal"></span><span class="falling-petal"></span><span class="falling-petal"></span><span class="falling-petal"></span><span class="falling-petal"></span>
+  <span class="falling-petal"></span><span class="falling-petal"></span><span class="falling-petal"></span><span class="falling-petal"></span><span class="falling-petal"></span>
+  <span class="falling-petal"></span><span class="falling-petal"></span><span class="falling-petal"></span><span class="falling-petal"></span><span class="falling-petal"></span>
+  <span class="falling-petal"></span><span class="falling-petal"></span><span class="falling-petal"></span><span class="falling-petal"></span><span class="falling-petal"></span>
+  <span class="falling-petal"></span><span class="falling-petal"></span><span class="falling-petal"></span><span class="falling-petal"></span><span class="falling-petal"></span>
+  <span class="falling-petal"></span><span class="falling-petal"></span><span class="falling-petal"></span><span class="falling-petal"></span><span class="falling-petal"></span>
+  <span class="falling-petal"></span><span class="falling-petal"></span><span class="falling-petal"></span><span class="falling-petal"></span><span class="falling-petal"></span>
+  <span class="falling-petal"></span><span class="falling-petal"></span><span class="falling-petal"></span><span class="falling-petal"></span><span class="falling-petal"></span>
+  <span class="falling-petal"></span><span class="falling-petal"></span><span class="falling-petal"></span><span class="falling-petal"></span><span class="falling-petal"></span>
+  <span class="falling-petal"></span><span class="falling-petal"></span><span class="falling-petal"></span><span class="falling-petal"></span><span class="falling-petal"></span>
+  <span class="falling-petal"></span><span class="falling-petal"></span><span class="falling-petal"></span><span class="falling-petal"></span><span class="falling-petal"></span>
+  <span class="falling-petal"></span><span class="falling-petal"></span><span class="falling-petal"></span><span class="falling-petal"></span><span class="falling-petal"></span>
+</div>
+
+<div class="petals-bg" aria-hidden="true">
+  <span class="petal-float">🌸</span>
+  <span class="petal-float">🌷</span>
+  <span class="petal-float">💮</span>
+  <span class="petal-float">🌸</span>
+  <span class="petal-float">🌷</span>
+  <span class="petal-float">💮</span>
+  <span class="petal-float">🌸</span>
+  <span class="petal-float">🌷</span>
+  <span class="petal-float">🌸</span>
+  <span class="petal-float">🌷</span>
+  <span class="petal-float">💮</span>
+  <span class="petal-float">🌸</span>
+  <span class="petal-float">🌷</span>
+  <span class="petal-float">💮</span>
+  <span class="petal-float">🌸</span>
+  <span class="petal-float">🌷</span>
+  <span class="sparkle">✨</span>
+  <span class="sparkle">✨</span>
+  <span class="sparkle">✨</span>
+  <span class="sparkle">✨</span>
+  <span class="sparkle">✨</span>
+  <span class="sparkle">✨</span>
+  <span class="sparkle">✨</span>
+  <span class="sparkle">✨</span>
+</div>
+
+<div class="main-content">
+  <header class="page-header">
+    <div class="badge">7 February</div>
+    <h1>Rose Day</h1>
+    <p class="for-you">For you</p>
+    <p class="special-line">The first bloom of Valentine's Week</p>
+  </header>
+
+  <div class="flowers-scene">
+  <!-- Bouquet: 29 roses from one symbol -->
+  <svg class="roses-bouquet" viewBox="0 0 1000 280" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <defs>
+      <linearGradient id="bqDark" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#c41e3a"/><stop offset="60%" style="stop-color:#8b0000"/><stop offset="100%" style="stop-color:#6b0000"/></linearGradient>
+      <linearGradient id="bqMid" x1="0%" y1="20%" x2="100%" y2="80%"><stop offset="0%" style="stop-color:#e84a6f"/><stop offset="50%" style="stop-color:#c41e3a"/><stop offset="100%" style="stop-color:#a52a2a"/></linearGradient>
+      <linearGradient id="bqLight" x1="30%" y1="0%" x2="70%" y2="100%"><stop offset="0%" style="stop-color:#ff7b9c"/><stop offset="50%" style="stop-color:#dc143c"/><stop offset="100%" style="stop-color:#b22222"/></linearGradient>
+      <linearGradient id="bqGold" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#fff4c4"/><stop offset="40%" style="stop-color:#ffd700"/><stop offset="100%" style="stop-color:#daa520"/></linearGradient>
+      <linearGradient id="bqStem" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" style="stop-color:#2d5a27"/><stop offset="50%" style="stop-color:#228B22"/><stop offset="100%" style="stop-color:#1a6b1a"/></linearGradient>
+      <linearGradient id="bqLeaf" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#3d7a36"/><stop offset="100%" style="stop-color:#2E8B2E"/></linearGradient>
+      <g id="bqRose" transform="translate(-60,-70)">
+        <path d="M60 98 Q58 115 56 135 L64 135 Q62 115 60 98 Z" fill="url(#bqStem)" opacity="0.95"/>
+        <g><ellipse cx="42" cy="108" rx="20" ry="9" fill="url(#bqLeaf)" transform="rotate(-28 42 108)"/><ellipse cx="78" cy="110" rx="20" ry="9" fill="url(#bqLeaf)" transform="rotate(28 78 110)"/></g>
+        <path d="M60 48 Q28 32 22 55 Q18 78 42 88 Q60 94 78 88 Q102 78 98 55 Q94 32 60 48 Z" fill="url(#bqDark)"/>
+        <path d="M60 42 Q88 26 96 50 Q102 72 82 82 Q60 88 40 82 Q20 72 26 50 Q32 26 60 42 Z" fill="url(#bqDark)"/>
+        <path d="M60 46 Q92 52 88 76 Q82 96 60 98 Q38 96 34 76 Q28 52 60 46 Z" fill="url(#bqDark)"/>
+        <path d="M60 54 Q38 40 35 58 Q32 74 48 82 Q60 86 72 82 Q88 74 85 58 Q82 40 60 54 Z" fill="url(#bqMid)"/>
+        <path d="M60 50 Q80 36 86 56 Q90 72 76 80 Q60 84 46 80 Q32 72 36 56 Q40 36 60 50 Z" fill="url(#bqMid)"/>
+        <path d="M60 56 Q74 44 78 60 Q80 74 70 82 Q60 86 52 82 Q42 74 44 60 Q46 44 60 56 Z" fill="url(#bqMid)"/>
+        <path d="M60 62 Q50 54 52 64 Q54 72 60 76 Q66 72 68 64 Q70 54 60 62 Z" fill="url(#bqLight)"/>
+        <path d="M60 58 Q68 52 70 62 Q72 70 66 74 Q60 76 56 74 Q50 70 52 62 Q54 52 60 58 Z" fill="url(#bqLight)"/>
+        <path d="M60 64 Q56 60 57 66 Q58 70 60 72 Q62 70 63 66 Q64 60 60 64 Z" fill="url(#bqLight)"/>
+        <ellipse cx="60" cy="66" rx="5" ry="7" fill="url(#bqGold)"/>
+      </g>
+  </defs>
+    <!-- Full-width spread: left edge -->
+    <use href="#bqRose" transform="translate(25,35) scale(0.15) translate(-60,-70)"/>
+    <use href="#bqRose" transform="translate(55,80) scale(0.17) translate(-60,-70)"/>
+    <use href="#bqRose" transform="translate(85,130) scale(0.16) translate(-60,-70)"/>
+    <use href="#bqRose" transform="translate(45,175) scale(0.14) translate(-60,-70)"/>
+    <use href="#bqRose" transform="translate(115,210) scale(0.13) translate(-60,-70)"/>
+    <use href="#bqRose" transform="translate(70,55) scale(0.18) translate(-60,-70)"/>
+    <use href="#bqRose" transform="translate(10,190) scale(0.15) translate(-60,-70)"/>
+    <use href="#bqRose" transform="translate(150,95) scale(0.17) translate(-60,-70)"/>
+    <!-- Left-center -->
+    <use href="#bqRose" transform="translate(200,45) scale(0.16) translate(-60,-70)"/>
+    <use href="#bqRose" transform="translate(240,100) scale(0.19) translate(-60,-70)"/>
+    <use href="#bqRose" transform="translate(280,155) scale(0.15) translate(-60,-70)"/>
+    <use href="#bqRose" transform="translate(220,200) scale(0.18) translate(-60,-70)"/>
+    <use href="#bqRose" transform="translate(260,235) scale(0.15) translate(-60,-70)"/>
+    <!-- Center -->
+    <use href="#bqRose" transform="translate(380,58) scale(0.20) translate(-60,-70)"/>
+    <use href="#bqRose" transform="translate(420,108) scale(0.19) translate(-60,-70)"/>
+    <use href="#bqRose" transform="translate(460,145) scale(0.20) translate(-60,-70)"/>
+    <use href="#bqRose" transform="translate(500,185) scale(0.18) translate(-60,-70)"/>
+    <use href="#bqRose" transform="translate(340,140) scale(0.17) translate(-60,-70)"/>
+    <!-- Right-center -->
+    <use href="#bqRose" transform="translate(580,50) scale(0.16) translate(-60,-70)"/>
+    <use href="#bqRose" transform="translate(620,95) scale(0.17) translate(-60,-70)"/>
+    <use href="#bqRose" transform="translate(660,145) scale(0.15) translate(-60,-70)"/>
+    <use href="#bqRose" transform="translate(700,195) scale(0.14) translate(-60,-70)"/>
+    <use href="#bqRose" transform="translate(740,235) scale(0.13) translate(-60,-70)"/>
+    <use href="#bqRose" transform="translate(560,138) scale(0.17) translate(-60,-70)"/>
+    <!-- Right edge -->
+    <use href="#bqRose" transform="translate(800,40) scale(0.16) translate(-60,-70)"/>
+    <use href="#bqRose" transform="translate(840,90) scale(0.17) translate(-60,-70)"/>
+    <use href="#bqRose" transform="translate(880,140) scale(0.15) translate(-60,-70)"/>
+    <use href="#bqRose" transform="translate(920,185) scale(0.14) translate(-60,-70)"/>
+    <use href="#bqRose" transform="translate(960,230) scale(0.13) translate(-60,-70)"/>
+    <use href="#bqRose" transform="translate(820,250) scale(0.13) translate(-60,-70)"/>
+    <use href="#bqRose" transform="translate(780,100) scale(0.18) translate(-60,-70)"/>
+  </svg>
+  <!-- Main center rose (tap for a little surprise) -->
+  <div class="rose-container" id="main-rose" role="button" tabindex="0" aria-label="Tap the rose">
+    <span class="secret-msg" id="secret-msg" aria-hidden="true">You're special 💕</span>
+    <div class="rose-wrap">
+      <svg viewBox="0 0 120 140" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="petalDark" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" style="stop-color:#c41e3a"/>
+            <stop offset="60%" style="stop-color:#8b0000"/>
+            <stop offset="100%" style="stop-color:#6b0000"/>
+          </linearGradient>
+          <linearGradient id="petalMid" x1="0%" y1="20%" x2="100%" y2="80%">
+            <stop offset="0%" style="stop-color:#e84a6f"/>
+            <stop offset="50%" style="stop-color:#c41e3a"/>
+            <stop offset="100%" style="stop-color:#a52a2a"/>
+          </linearGradient>
+          <linearGradient id="petalLight" x1="30%" y1="0%" x2="70%" y2="100%">
+            <stop offset="0%" style="stop-color:#ff7b9c"/>
+            <stop offset="50%" style="stop-color:#dc143c"/>
+            <stop offset="100%" style="stop-color:#b22222"/>
+          </linearGradient>
+          <linearGradient id="centerGold" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" style="stop-color:#fff4c4"/>
+            <stop offset="40%" style="stop-color:#ffd700"/>
+            <stop offset="100%" style="stop-color:#daa520"/>
+          </linearGradient>
+          <linearGradient id="stemGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" style="stop-color:#2d5a27"/>
+            <stop offset="50%" style="stop-color:#228B22"/>
+            <stop offset="100%" style="stop-color:#1a6b1a"/>
+          </linearGradient>
+          <linearGradient id="leafGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" style="stop-color:#3d7a36"/>
+            <stop offset="100%" style="stop-color:#2E8B2E"/>
+          </linearGradient>
+        </defs>
+        <path d="M60 98 Q58 115 56 135 L64 135 Q62 115 60 98 Z" fill="url(#stemGrad)" opacity="0.95"/>
+        <g class="leaf">
+          <ellipse cx="42" cy="108" rx="20" ry="9" fill="url(#leafGrad)" transform="rotate(-28 42 108)"/>
+          <ellipse cx="78" cy="110" rx="20" ry="9" fill="url(#leafGrad)" transform="rotate(28 78 110)"/>
+        </g>
+        <path class="petal" d="M60 48 Q28 32 22 55 Q18 78 42 88 Q60 94 78 88 Q102 78 98 55 Q94 32 60 48 Z" fill="url(#petalDark)"/>
+        <path class="petal" d="M60 42 Q88 26 96 50 Q102 72 82 82 Q60 88 40 82 Q20 72 26 50 Q32 26 60 42 Z" fill="url(#petalDark)"/>
+        <path class="petal" d="M60 46 Q92 52 88 76 Q82 96 60 98 Q38 96 34 76 Q28 52 60 46 Z" fill="url(#petalDark)"/>
+        <path class="petal" d="M60 54 Q38 40 35 58 Q32 74 48 82 Q60 86 72 82 Q88 74 85 58 Q82 40 60 54 Z" fill="url(#petalMid)"/>
+        <path class="petal" d="M60 50 Q80 36 86 56 Q90 72 76 80 Q60 84 46 80 Q32 72 36 56 Q40 36 60 50 Z" fill="url(#petalMid)"/>
+        <path class="petal" d="M60 56 Q74 44 78 60 Q80 74 70 82 Q60 86 52 82 Q42 74 44 60 Q46 44 60 56 Z" fill="url(#petalMid)"/>
+        <path class="petal" d="M60 62 Q50 54 52 64 Q54 72 60 76 Q66 72 68 64 Q70 54 60 62 Z" fill="url(#petalLight)"/>
+        <path class="petal" d="M60 58 Q68 52 70 62 Q72 70 66 74 Q60 76 56 74 Q50 70 52 62 Q54 52 60 58 Z" fill="url(#petalLight)"/>
+        <path class="petal" d="M60 64 Q56 60 57 66 Q58 70 60 72 Q62 70 63 66 Q64 60 60 64 Z" fill="url(#petalLight)"/>
+        <ellipse class="petal" cx="60" cy="66" rx="5" ry="7" fill="url(#centerGold)"/>
+      </svg>
+    </div>
+  </div>
+</div>
+
+  <blockquote class="quote-block">
+    <p id="text">
+      Some feelings don't fade…<br>
+      they bloom quietly
+    </p>
+    <hr class="divider">
+    <span class="rose-emoji" aria-hidden="true">🌹</span>
+    <p class="quote-hearts" aria-hidden="true">♥ ♥ ♥</p>
+  </blockquote>
+
+  <p class="footer-tag">With love</p>
+</div>
+
+<script>
+(function() {
+  var rose = document.getElementById('main-rose');
+  var msg = document.getElementById('secret-msg');
+  if (!rose || !msg) return;
+  function showSecret() {
+    msg.classList.add('show');
+    setTimeout(function() {
+      msg.classList.remove('show');
+    }, 1500);
+  }
+  rose.addEventListener('click', showSecret);
+  rose.addEventListener('keydown', function(e) {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); showSecret(); }
+  });
+})();
+</script>
+
+</body>
+</html>

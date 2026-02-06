@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chocolate Day 🍫</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse 140% 120% at 50% -20%, rgba(212, 165, 116, 0.35), transparent 45%),
+    radial-gradient(ellipse 100% 80% at 50% 20%, rgba(139, 90, 60, 0.3), transparent 50%),
+    radial-gradient(ellipse 90% 90% at 50% 50%, #5c3d2e, #4b2e2e),
+    radial-gradient(ellipse 110% 100% at 50% 110%, #3d2820, #2c1810);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  color: #fff;
+  text-align: center;
+  overflow-x: hidden;
+  position: relative;
+  animation: pageIn 0.8s ease-out;
+}
+
+@keyframes pageIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(ellipse 70% 60% at 50% 50%, transparent 50%, rgba(0, 0, 0, 0.12) 100%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.choco-bg {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.choco-float {
+  position: absolute;
+  font-size: 1.2rem;
+  opacity: 0.2;
+  animation: floatChoco 18s ease-in-out infinite;
+}
+
+.choco-float:nth-child(odd) { animation-direction: alternate-reverse; }
+.choco-float:nth-child(1) { left: 8%; top: 20%; animation-delay: 0s; }
+.choco-float:nth-child(2) { left: 88%; top: 30%; animation-delay: -4s; }
+.choco-float:nth-child(3) { left: 15%; top: 75%; animation-delay: -8s; }
+.choco-float:nth-child(4) { left: 78%; top: 65%; animation-delay: -2s; }
+.choco-float:nth-child(5) { left: 50%; top: 12%; animation-delay: -6s; }
+.choco-float:nth-child(6) { left: 92%; top: 55%; animation-delay: -10s; }
+.choco-float:nth-child(7) { left: 5%; top: 45%; animation-delay: -3s; }
+.choco-float:nth-child(8) { left: 65%; top: 85%; animation-delay: -7s; }
+
+@keyframes floatChoco {
+  0%, 100% { transform: translate(0, 0) rotate(-5deg); opacity: 0.2; }
+  50% { transform: translate(8px, -12px) rotate(5deg); opacity: 0.28; }
+}
+
+.main {
+  position: relative;
+  z-index: 2;
+  max-width: 360px;
+  padding: 28px 20px 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  opacity: 0;
+  animation: mainIn 1s ease-out 0.3s forwards;
+}
+
+@keyframes mainIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.badge {
+  font-size: 0.7rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: #d4a574;
+  margin-bottom: 10px;
+  font-weight: 600;
+}
+
+.unique-line {
+  font-size: 1rem;
+  color: rgba(255, 217, 179, 0.85);
+  font-style: italic;
+  margin-bottom: 32px;
+  letter-spacing: 0.03em;
+  max-width: 280px;
+}
+
+/* —— Unique: unwrap the chocolate —— */
+.unwrap-zone {
+  position: relative;
+  width: 140px;
+  height: 140px;
+  margin-bottom: 28px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.choco-piece {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #8b5a3c 0%, #5c3d2e 50%, #6b4423 100%);
+  box-shadow:
+    inset 0 2px 12px rgba(255, 236, 217, 0.15),
+    inset 0 -2px 8px rgba(0, 0, 0, 0.4),
+    0 6px 24px rgba(0, 0, 0, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.25s ease;
+}
+
+.choco-piece::before {
+  content: "♥";
+  font-size: 2.2rem;
+  color: rgba(255, 236, 217, 0.5);
+  text-shadow: 0 1px 2px rgba(0,0,0,0.3);
+}
+
+.unwrap-zone:hover .choco-piece {
+  transform: scale(1.03);
+}
+
+.unwrap-zone:active .choco-piece {
+  transform: scale(0.98);
+}
+
+/* Foil wrapper – peels away on tap */
+.foil {
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #c9a227 0%, #b8860b 30%, #8b6914 70%, #6b5320 100%);
+  box-shadow:
+    inset 0 2px 20px rgba(255, 255, 200, 0.4),
+    0 4px 12px rgba(0, 0, 0, 0.25);
+  pointer-events: none;
+  transform-origin: 50% 0%;
+  transition: transform 0.7s cubic-bezier(0.34, 1.4, 0.64, 1), opacity 0.6s ease;
+  z-index: 2;
+}
+
+.foil::after {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border-radius: 50%;
+  background: linear-gradient(160deg, rgba(255,255,255,0.35) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+.unwrap-zone.unwrapped .foil {
+  transform: rotate(-75deg) scale(0.3);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.unwrap-zone.unwrapped .choco-piece {
+  animation: chocoReveal 0.5s ease-out;
+}
+
+@keyframes chocoReveal {
+  0% { transform: scale(0.92); }
+  60% { transform: scale(1.06); }
+  100% { transform: scale(1); }
+}
+
+.tap-label {
+  font-size: 0.9rem;
+  color: rgba(212, 165, 116, 0.9);
+  margin-top: 8px;
+  letter-spacing: 0.1em;
+  transition: opacity 0.3s ease;
+}
+
+.unwrap-zone.unwrapped + .tap-label {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Message appears like a fortune from inside the chocolate */
+.fortune-wrap {
+  min-height: 100px;
+  margin-top: 20px;
+  padding: 0 12px;
+  opacity: 0;
+  transform: translateY(16px) scale(0.95);
+  transition: none;
+}
+
+.fortune-wrap.show {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  transition: opacity 0.5s ease 0.2s, transform 0.5s cubic-bezier(0.34, 1.2, 0.64, 1) 0.2s;
+}
+
+.fortune-wrap .fortune-text {
+  font-size: 1.2rem;
+  line-height: 1.6;
+  color: #ffecd9;
+  font-style: italic;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+}
+
+.fortune-wrap .fortune-again {
+  display: inline-block;
+  margin-top: 16px;
+  font-size: 0.85rem;
+  color: rgba(212, 165, 116, 0.9);
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: color 0.2s ease;
+}
+
+.fortune-wrap .fortune-again:hover {
+  color: #ffd9b3;
+}
+
+.footer-tag {
+  margin-top: 28px;
+  font-size: 0.85rem;
+  color: rgba(212, 165, 116, 0.6);
+  font-style: italic;
+  letter-spacing: 0.2em;
+}
+</style>
+</head>
+
+<body>
+
+<div class="choco-bg" aria-hidden="true">
+  <span class="choco-float">🍫</span>
+  <span class="choco-float">💕</span>
+  <span class="choco-float">🍬</span>
+  <span class="choco-float">🍫</span>
+  <span class="choco-float">💗</span>
+  <span class="choco-float">🍬</span>
+  <span class="choco-float">🍫</span>
+  <span class="choco-float">💕</span>
+</div>
+
+<div class="main">
+  <div class="badge">Chocolate Day</div>
+  <p class="unique-line">One piece. One moment. Unwrap it.</p>
+
+  <div class="unwrap-zone" id="unwrap-zone" role="button" tabindex="0" aria-label="Unwrap the chocolate">
+    <div class="choco-piece" aria-hidden="true"></div>
+    <div class="foil" id="foil" aria-hidden="true"></div>
+  </div>
+  <p class="tap-label" id="tap-label">Tap to unwrap</p>
+
+  <div class="fortune-wrap" id="fortune-wrap">
+    <p class="fortune-text" id="sweet"></p>
+    <button type="button" class="fortune-again" id="again" onclick="unwrapAgain()">Unwrap another</button>
+  </div>
+
+  <p class="footer-tag">With love</p>
+</div>
+
+<script>
+(function() {
+  var sweets = [
+    "You're sweeter than any chocolate 💕",
+    "Some cravings aren't sugar… they're emotional 🤍",
+    "This one's sugar-free, it's love 🍫",
+    "Even chocolate melts… but some feelings stay 💫",
+    "A small sweet for a special heart 🌸"
+  ];
+
+  var zone = document.getElementById('unwrap-zone');
+  var foil = document.getElementById('foil');
+  var fortuneWrap = document.getElementById('fortune-wrap');
+  var sweetEl = document.getElementById('sweet');
+  var tapLabel = document.getElementById('tap-label');
+
+  function pickSweet() {
+    return sweets[Math.floor(Math.random() * sweets.length)];
+  }
+
+  function unwrap() {
+    if (!zone || !sweetEl || !fortuneWrap) return;
+    zone.classList.add('unwrapped');
+    sweetEl.textContent = pickSweet();
+    fortuneWrap.classList.add('show');
+  }
+
+  function unwrapAgain() {
+    if (!zone || !foil || !fortuneWrap) return;
+    fortuneWrap.classList.remove('show');
+    zone.classList.remove('unwrapped');
+    setTimeout(function() {
+      zone.classList.add('unwrapped');
+      if (sweetEl) sweetEl.textContent = pickSweet();
+      fortuneWrap.classList.add('show');
+    }, 50);
+  }
+
+  if (zone) {
+    zone.addEventListener('click', function() {
+      if (!zone.classList.contains('unwrapped')) unwrap();
+    });
+    zone.addEventListener('keydown', function(e) {
+      if ((e.key === 'Enter' || e.key === ' ') && !zone.classList.contains('unwrapped')) {
+        e.preventDefault();
+        unwrap();
+      }
+    });
+  }
+
+  window.unwrapAgain = unwrapAgain;
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>For You 💕</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse 120% 100% at 50% -20%, rgba(255, 182, 193, 0.45), transparent 45%),
+    radial-gradient(ellipse 90% 80% at 50% 50%, #fff5f7, #ffe8ec),
+    radial-gradient(ellipse 100% 90% at 50% 105%, #ffdde5, #f5d0d8);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  text-align: center;
+  padding: 24px;
+}
+
+h1 {
+  font-size: 1.5rem;
+  color: #8b4a55;
+  margin: 0 0 8px;
+  font-weight: 600;
+}
+
+.sub {
+  font-size: 0.9rem;
+  color: rgba(139, 74, 85, 0.75);
+  margin-bottom: 28px;
+}
+
+.days {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  max-width: 320px;
+  width: 100%;
+}
+
+.days li {
+  margin: 0 0 10px;
+}
+
+.days a,
+.days .locked {
+  display: block;
+  padding: 14px 20px;
+  border-radius: 14px;
+  font-size: 1.1rem;
+  text-decoration: none;
+  color: #4a2830;
+  background: rgba(255, 255, 255, 0.7);
+  box-shadow: 0 2px 12px rgba(140, 60, 80, 0.08);
+  transition: background 0.2s, box-shadow 0.2s, transform 0.2s;
+}
+
+.days a:hover {
+  background: rgba(255, 255, 255, 0.95);
+  box-shadow: 0 4px 20px rgba(140, 60, 80, 0.15);
+  transform: translateY(-1px);
+}
+
+.days .locked {
+  opacity: 0.7;
+  cursor: not-allowed;
+  color: rgba(74, 40, 48, 0.6);
+  position: relative;
+  padding-left: 44px;
+}
+
+.days .locked::before {
+  content: "🔒";
+  position: absolute;
+  left: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 1rem;
+}
+
+.days .date-tag {
+  display: block;
+  font-size: 0.75rem;
+  color: rgba(139, 74, 85, 0.8);
+  margin-top: 2px;
+}
+
+.days .locked .date-tag {
+  color: rgba(139, 74, 85, 0.6);
+}
+
+.share-note {
+  margin-top: 28px;
+  font-size: 0.85rem;
+  color: rgba(139, 74, 85, 0.65);
+  max-width: 300px;
+}
+
+.share-note strong {
+  color: #8b4a55;
+  font-weight: 600;
+}
+</style>
+</head>
+<body>
+
+<h1>For You 💕</h1>
+<p class="sub">Each day opens on its date</p>
+
+<ul class="days" id="days-list">
+  <!-- Filled by script -->
+</ul>
+
+<p class="share-note">
+  <strong>Share this link</strong> — open it any day and that day’s surprise will be there when its date arrives.
+</p>
+
+<script>
+(function() {
+  var today = new Date();
+  var todayDay = today.getDate();
+  var todayMonth = today.getMonth() + 1;
+
+  var days = [
+    { date: "Feb 7",  month: 2, day: 7,  name: "Rose Day",      file: "rose.html" },
+    { date: "Feb 8",  month: 2, day: 8,  name: "Propose Day",   file: "propose.html" },
+    { date: "Feb 9",  month: 2, day: 9,  name: "Chocolate Day", file: "chocolate.html" },
+    { date: "Feb 10", month: 2, day: 10, name: "Teddy Day",     file: "teddy.html" },
+    { date: "Feb 11", month: 2, day: 11, name: "Promise Day",   file: "promise.html" },
+    { date: "Feb 12", month: 2, day: 12, name: "Hug Day",       file: "hug.html" },
+    { date: "Feb 13", month: 2, day: 13, name: "Kiss Day",      file: "kiss.html" },
+    { date: "Feb 14", month: 2, day: 14, name: "Valentine's Day", file: "valentine.html" }
+  ];
+
+  // Open if that day's date has passed or is today (e.g. on Feb 8, both Feb 7 and Feb 8 are open)
+  function isUnlocked(d) {
+    if (todayMonth < d.month) return false;  // not February yet
+    if (todayMonth > d.month) return true;    // February passed, all open
+    return todayDay >= d.day;                // same month: open if today is on or after that day
+  }
+
+  var list = document.getElementById("days-list");
+  if (!list) return;
+
+  days.forEach(function(d) {
+    var li = document.createElement("li");
+    if (isUnlocked(d)) {
+      var a = document.createElement("a");
+      a.href = d.file;
+      a.innerHTML = d.name + '<span class="date-tag">' + d.date + '</span>';
+      li.appendChild(a);
+    } else {
+      var span = document.createElement("span");
+      span.className = "locked";
+      span.innerHTML = d.name + '<span class="date-tag">Opens ' + d.date + '</span>';
+      li.appendChild(span);
+    }
+    list.appendChild(li);
+  });
+})();
+</script>
+
+</body>
+</html>

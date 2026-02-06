@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kiss Day 💋</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse 120% 100% at 50% -20%, rgba(255, 182, 193, 0.5), transparent 45%),
+    radial-gradient(ellipse 90% 80% at 50% 50%, #fff5f7, #ffe8ec),
+    radial-gradient(ellipse 100% 90% at 50% 105%, #ffdde5, #f5d0d8);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  text-align: center;
+  overflow: hidden;
+  position: relative;
+  animation: pageIn 0.8s ease-out;
+}
+
+@keyframes pageIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: -20%;
+  background: radial-gradient(ellipse 80% 80% at 50% 50%, rgba(255, 182, 193, 0.2) 0%, transparent 60%);
+  pointer-events: none;
+  z-index: 0;
+  animation: breathBg 6s ease-in-out infinite;
+}
+
+@keyframes breathBg {
+  0%, 100% { opacity: 0.6; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.06); }
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(ellipse 65% 55% at 50% 50%, transparent 55%, rgba(120, 60, 80, 0.05) 100%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Floating kisses and hearts */
+.kisses-bg {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.kiss-float, .heart-float {
+  position: absolute;
+  font-size: 1.2rem;
+  opacity: 0;
+  animation: floatUp 14s linear infinite;
+  bottom: -30px;
+}
+
+.kiss-float:nth-child(1) { left: 10%; animation-delay: 0s; animation-duration: 12s; }
+.kiss-float:nth-child(2) { left: 28%; animation-delay: -2s; animation-duration: 15s; }
+.kiss-float:nth-child(3) { left: 50%; animation-delay: -4s; animation-duration: 13s; }
+.kiss-float:nth-child(4) { left: 72%; animation-delay: -1s; animation-duration: 16s; }
+.kiss-float:nth-child(5) { left: 88%; animation-delay: -3s; animation-duration: 14s; }
+.heart-float:nth-child(6) { left: 18%; animation-delay: -5s; animation-duration: 11s; }
+.heart-float:nth-child(7) { left: 42%; animation-delay: -2.5s; animation-duration: 17s; }
+.heart-float:nth-child(8) { left: 62%; animation-delay: -6s; animation-duration: 12s; }
+.heart-float:nth-child(9) { left: 82%; animation-delay: -1.5s; animation-duration: 15s; }
+
+@keyframes floatUp {
+  0% { transform: translateY(0) scale(0.8) rotate(-10deg); opacity: 0; }
+  8% { opacity: 0.35; }
+  92% { opacity: 0.12; }
+  100% { transform: translateY(-110vh) scale(1) rotate(8deg); opacity: 0; }
+}
+
+/* Sparkles */
+.sparkles {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.sparkle {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: rgba(255, 182, 193, 0.9);
+  border-radius: 50%;
+  box-shadow: 0 0 8px rgba(255, 182, 193, 0.6);
+  opacity: 0;
+  animation: twinkle 2.8s ease-in-out infinite;
+}
+
+.sparkle:nth-child(1) { left: 25%; top: 30%; animation-delay: 0s; }
+.sparkle:nth-child(2) { left: 75%; top: 35%; animation-delay: 0.5s; }
+.sparkle:nth-child(3) { left: 50%; top: 25%; animation-delay: 1s; }
+.sparkle:nth-child(4) { left: 35%; top: 55%; animation-delay: 0.3s; }
+.sparkle:nth-child(5) { left: 65%; top: 50%; animation-delay: 0.8s; }
+.sparkle:nth-child(6) { left: 15%; top: 45%; animation-delay: 0.2s; }
+.sparkle:nth-child(7) { left: 85%; top: 40%; animation-delay: 0.6s; }
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0; transform: scale(0.8); }
+  50% { opacity: 1; transform: scale(1.2); }
+}
+
+/* Main content */
+.main {
+  position: relative;
+  z-index: 2;
+  max-width: 360px;
+  padding: 24px 20px;
+  color: #4a2830;
+}
+
+.badge {
+  display: inline-block;
+  font-size: 0.85rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: rgba(139, 74, 85, 0.9);
+  margin-bottom: 20px;
+  opacity: 0;
+  animation: fadeIn 0.8s ease-out 0.3s forwards;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Male and female figures that move together and kiss (lips meet) */
+.kiss-scene {
+  width: 220px;
+  height: 130px;
+  margin: 0 auto 28px;
+  position: relative;
+}
+
+.kiss-figure {
+  position: absolute;
+  top: 50%;
+  width: 88px;
+  height: 88px;
+  transform: translateY(-50%);
+  animation-duration: 3.5s;
+  animation-timing-function: cubic-bezier(0.34, 1.2, 0.64, 1);
+  animation-fill-mode: forwards;
+}
+
+.kiss-figure svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  filter: drop-shadow(0 2px 8px rgba(180, 80, 100, 0.3));
+}
+
+.kiss-female {
+  left: 0;
+  animation-name: moveToKissLeft;
+}
+
+.kiss-male {
+  right: 0;
+  animation-name: moveToKissRight;
+}
+
+/* End positions so lips meet at center (110px) for 88px figures */
+@keyframes moveToKissLeft {
+  0% { left: 0; transform: translateY(-50%) scale(1); opacity: 0.9; }
+  35% { transform: translateY(-50%) scale(1.05); opacity: 1; }
+  100% { left: 42px; transform: translateY(-50%) scale(1); opacity: 1; }
+}
+
+@keyframes moveToKissRight {
+  0% { right: 0; transform: translateY(-50%) scale(1); opacity: 0.9; }
+  35% { transform: translateY(-50%) scale(1.05); opacity: 1; }
+  100% { right: 42px; transform: translateY(-50%) scale(1); opacity: 1; }
+}
+
+/* After kiss: gentle pulse */
+.kiss-scene.kissed .kiss-figure {
+  animation: figurePulse 2s ease-in-out infinite;
+}
+
+@keyframes figurePulse {
+  0%, 100% { transform: translateY(-50%) scale(1); }
+  50% { transform: translateY(-50%) scale(1.04); }
+}
+
+/* Message block */
+.unique-line {
+  font-size: 1.05rem;
+  line-height: 1.6;
+  color: rgba(74, 40, 48, 0.9);
+  margin: 0 0 20px;
+  font-style: italic;
+  opacity: 0;
+  animation: fadeIn 0.9s ease-out 1.2s forwards;
+}
+
+.message-wrap {
+  opacity: 0;
+  animation: fadeIn 1s ease-out 2.2s forwards;
+}
+
+.message-wrap p {
+  margin: 0;
+  font-size: 1.15rem;
+  line-height: 1.65;
+  color: #5a2a2a;
+}
+
+.message-wrap .highlight {
+  font-weight: 600;
+  color: #8b4a55;
+}
+
+.heart-emoji {
+  display: inline-block;
+  animation: heartBeat 1.2s ease-in-out 4s infinite;
+  vertical-align: middle;
+}
+
+@keyframes heartBeat {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.15); }
+}
+
+.message-divider {
+  width: 48px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(184, 92, 108, 0.4), transparent);
+  margin: 14px auto 10px;
+  border: none;
+  border-radius: 1px;
+}
+
+.footer-tag {
+  margin-top: 20px;
+  font-size: 0.88rem;
+  color: rgba(139, 74, 85, 0.7);
+  font-style: italic;
+  letter-spacing: 0.15em;
+  opacity: 0;
+  animation: fadeIn 1s ease-out 2.8s forwards;
+}
+
+/* Tap to send a kiss – burst effect */
+.tap-hint {
+  font-size: 0.8rem;
+  color: rgba(139, 74, 85, 0.6);
+  letter-spacing: 0.12em;
+  margin-top: 24px;
+  opacity: 0;
+  animation: fadeIn 0.8s ease-out 3.5s forwards;
+}
+
+.burst {
+  position: fixed;
+  pointer-events: none;
+  z-index: 10;
+  font-size: 1.5rem;
+}
+
+.burst span {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  animation: burstOut 1.2s ease-out forwards;
+  opacity: 0;
+}
+
+@keyframes burstOut {
+  0% {
+    transform: translate(-50%, -50%) scale(0.5);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(
+      calc(-50% + var(--dx, 0px)),
+      calc(-50% + var(--dy, 0px))
+    ) scale(1.2);
+    opacity: 0;
+  }
+}
+</style>
+</head>
+<body>
+
+<div class="kisses-bg" aria-hidden="true">
+  <span class="kiss-float">💋</span>
+  <span class="kiss-float">💋</span>
+  <span class="kiss-float">💋</span>
+  <span class="kiss-float">💋</span>
+  <span class="kiss-float">💋</span>
+  <span class="heart-float">💗</span>
+  <span class="heart-float">💗</span>
+  <span class="heart-float">💗</span>
+  <span class="heart-float">💗</span>
+</div>
+
+<div class="sparkles" aria-hidden="true">
+  <span class="sparkle"></span><span class="sparkle"></span><span class="sparkle"></span>
+  <span class="sparkle"></span><span class="sparkle"></span><span class="sparkle"></span>
+  <span class="sparkle"></span>
+</div>
+
+<div class="main">
+  <div class="badge">Kiss Day</div>
+
+  <div class="kiss-scene" id="kiss-scene" aria-hidden="true">
+    <!-- Female (left): profile facing right, lips on right side of SVG -->
+    <div class="kiss-figure kiss-female" role="img" aria-label="Woman">
+      <svg viewBox="0 0 72 72" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="kissFemaleGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" style="stop-color:#ffd0d8"/>
+            <stop offset="100%" style="stop-color:#f0a0b0"/>
+          </linearGradient>
+          <linearGradient id="kissLipGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" style="stop-color:#e85a6e"/>
+            <stop offset="100%" style="stop-color:#c93d50"/>
+          </linearGradient>
+        </defs>
+        <!-- face (profile) -->
+        <ellipse cx="40" cy="26" rx="12" ry="14" fill="url(#kissFemaleGrad)"/>
+        <!-- nose -->
+        <path d="M50 24 L54 28 L52 30 Z" fill="url(#kissFemaleGrad)"/>
+        <!-- lips -->
+        <path d="M56 26 Q60 28 58 32 Q56 34 52 32 Q54 28 56 26 Z" fill="url(#kissLipGrad)"/>
+        <!-- neck -->
+        <path d="M36 38 L38 48 L42 38 Z" fill="url(#kissFemaleGrad)"/>
+        <!-- shoulder -->
+        <path d="M30 48 L26 56 L48 56 L44 48 L42 38 L36 38 Z" fill="url(#kissFemaleGrad)"/>
+      </svg>
+    </div>
+    <!-- Male (right): profile facing left, lips on left side of SVG -->
+    <div class="kiss-figure kiss-male" role="img" aria-label="Man">
+      <svg viewBox="0 0 72 72" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="kissMaleGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" style="stop-color:#e8c4b0"/>
+            <stop offset="100%" style="stop-color:#d0a090"/>
+          </linearGradient>
+          <linearGradient id="kissLipGradM" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" style="stop-color:#e85a6e"/>
+            <stop offset="100%" style="stop-color:#c93d50"/>
+          </linearGradient>
+        </defs>
+        <!-- face (profile) -->
+        <ellipse cx="32" cy="26" rx="12" ry="14" fill="url(#kissMaleGrad)"/>
+        <!-- nose -->
+        <path d="M22 24 L18 28 L20 30 Z" fill="url(#kissMaleGrad)"/>
+        <!-- lips -->
+        <path d="M16 26 Q12 28 14 32 Q16 34 20 32 Q18 28 16 26 Z" fill="url(#kissLipGradM)"/>
+        <!-- neck -->
+        <path d="M28 38 L32 48 L36 38 Z" fill="url(#kissMaleGrad)"/>
+        <!-- shoulder -->
+        <path d="M24 48 L28 56 L48 56 L36 38 L28 38 Z" fill="url(#kissMaleGrad)"/>
+      </svg>
+    </div>
+  </div>
+
+  <p class="unique-line">If I could reach you right now, it wouldn't be a rush…</p>
+
+  <div class="message-wrap">
+    <p class="message">
+      Just a soft kiss on your forehead, lips, cheeks —<br>
+      saying <em>you matter</em> <span class="heart-emoji" aria-hidden="true">❤️</span>
+    </p>
+    <hr class="message-divider" aria-hidden="true">
+    <p class="message"><span class="highlight">Sending you love, always</span></p>
+  </div>
+
+  <p class="footer-tag">💋</p>
+  <p class="tap-hint">Tap anywhere to send a kiss</p>
+</div>
+
+<div class="burst" id="burst" aria-hidden="true"></div>
+
+<script>
+(function() {
+  var scene = document.getElementById('kiss-scene');
+  if (scene) {
+    setTimeout(function() { scene.classList.add('kissed'); }, 3600);
+  }
+
+  var burstEl = document.getElementById('burst');
+  var kissChars = ['💋', '💗', '💕'];
+  var count = 0;
+
+  function createBurst(x, y) {
+    if (!burstEl || count > 12) return;
+    count++;
+    burstEl.style.left = x + 'px';
+    burstEl.style.top = y + 'px';
+    for (var i = 0; i < 6; i++) {
+      var span = document.createElement('span');
+      span.textContent = kissChars[i % 3];
+      var angle = (i / 6) * Math.PI * 2 + Math.random() * 0.5;
+      var dist = 50 + Math.random() * 40;
+      span.style.setProperty('--dx', Math.cos(angle) * dist + 'px');
+      span.style.setProperty('--dy', Math.sin(angle) * dist + 'px');
+      span.style.animationDelay = (i * 0.05) + 's';
+      burstEl.appendChild(span);
+      setTimeout(function(s) {
+        if (s.parentNode) s.parentNode.removeChild(s);
+      }, 1300, span);
+    }
+    setTimeout(function() { count--; }, 1500);
+  }
+
+  document.body.addEventListener('click', function(e) {
+    createBurst(e.clientX, e.clientY);
+  });
+  document.body.addEventListener('touchstart', function(e) {
+    if (e.touches.length) createBurst(e.touches[0].clientX, e.touches[0].clientY);
+  }, { passive: true });
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teddy Day 🧸</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse 120% 100% at 50% -20%, rgba(255, 182, 193, 0.45), transparent 45%),
+    radial-gradient(ellipse 90% 80% at 50% 50%, #fff5f7, #ffe8ec),
+    radial-gradient(ellipse 100% 90% at 50% 105%, #ffdde5, #f5d0d8);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  text-align: center;
+  overflow-x: hidden;
+  overflow-y: auto;
+  position: relative;
+  animation: pageIn 0.8s ease-out;
+}
+
+@keyframes pageIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: -20%;
+  background: radial-gradient(ellipse 80% 80% at 50% 50%, rgba(255, 182, 193, 0.2) 0%, transparent 60%);
+  pointer-events: none;
+  z-index: 0;
+  animation: breathBg 6s ease-in-out infinite;
+}
+
+@keyframes breathBg {
+  0%, 100% { opacity: 0.6; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.06); }
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(ellipse 65% 55% at 50% 50%, transparent 55%, rgba(120, 60, 80, 0.05) 100%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.hearts-bg {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.heart-float {
+  position: absolute;
+  font-size: 1.1rem;
+  opacity: 0;
+  animation: floatUp 15s linear infinite;
+  bottom: -30px;
+}
+
+.heart-float:nth-child(1) { left: 10%; animation-delay: 0s; animation-duration: 13s; }
+.heart-float:nth-child(2) { left: 28%; animation-delay: -2s; animation-duration: 16s; }
+.heart-float:nth-child(3) { left: 52%; animation-delay: -4s; animation-duration: 14s; }
+.heart-float:nth-child(4) { left: 75%; animation-delay: -1s; animation-duration: 15s; }
+.heart-float:nth-child(5) { left: 88%; animation-delay: -3s; animation-duration: 12s; }
+.heart-float:nth-child(6) { left: 18%; animation-delay: -5s; animation-duration: 17s; }
+.heart-float:nth-child(7) { left: 62%; animation-delay: -2.5s; animation-duration: 11s; }
+.heart-float:nth-child(8) { left: 82%; animation-delay: -6s; animation-duration: 14s; }
+
+@keyframes floatUp {
+  0% { transform: translateY(0) scale(0.8) rotate(-8deg); opacity: 0; }
+  8% { opacity: 0.3; }
+  92% { opacity: 0.1; }
+  100% { transform: translateY(-110vh) scale(1) rotate(6deg); opacity: 0; }
+}
+
+.sparkles {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.sparkle {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: rgba(255, 182, 193, 0.85);
+  border-radius: 50%;
+  box-shadow: 0 0 8px rgba(255, 182, 193, 0.5);
+  opacity: 0;
+  animation: twinkle 2.6s ease-in-out infinite;
+}
+
+.sparkle:nth-child(1) { left: 22%; top: 28%; animation-delay: 0s; }
+.sparkle:nth-child(2) { left: 76%; top: 32%; animation-delay: 0.4s; }
+.sparkle:nth-child(3) { left: 50%; top: 22%; animation-delay: 0.8s; }
+.sparkle:nth-child(4) { left: 35%; top: 58%; animation-delay: 0.2s; }
+.sparkle:nth-child(5) { left: 68%; top: 54%; animation-delay: 0.6s; }
+.sparkle:nth-child(6) { left: 14%; top: 48%; animation-delay: 0.3s; }
+.sparkle:nth-child(7) { left: 86%; top: 46%; animation-delay: 0.7s; }
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0; transform: scale(0.8); }
+  50% { opacity: 1; transform: scale(1.2); }
+}
+
+.main {
+  position: relative;
+  z-index: 2;
+  max-width: 340px;
+  padding: 24px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.badge {
+  display: inline-block;
+  font-size: 0.85rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: rgba(139, 74, 85, 0.9);
+  margin-bottom: 20px;
+  opacity: 0;
+  animation: fadeIn 0.7s ease-out 0.3s forwards;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Teddy bear SVG container */
+.teddy-wrap {
+  width: 140px;
+  height: 160px;
+  margin-bottom: 28px;
+  opacity: 0;
+  animation: teddyIn 1s ease-out 0.6s forwards;
+}
+
+@keyframes teddyIn {
+  from { opacity: 0; transform: scale(0.85) translateY(10px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.teddy-wrap svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  filter: drop-shadow(0 6px 18px rgba(200, 120, 140, 0.3));
+  animation: teddyBreathe 3.5s ease-in-out infinite;
+}
+
+@keyframes teddyBreathe {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.04); }
+}
+
+.message {
+  font-size: 1.15rem;
+  line-height: 1.6;
+  color: #4a2830;
+  max-width: 300px;
+  margin: 0;
+  opacity: 0;
+  animation: fadeIn 1s ease-out 1.2s forwards;
+}
+
+.footer-tag {
+  margin-top: 20px;
+  font-size: 0.88rem;
+  color: rgba(139, 74, 85, 0.7);
+  font-style: italic;
+  letter-spacing: 0.12em;
+  opacity: 0;
+  animation: fadeIn 0.8s ease-out 1.8s forwards;
+}
+</style>
+</head>
+<body>
+
+<div class="hearts-bg" aria-hidden="true">
+  <span class="heart-float">🧸</span>
+  <span class="heart-float">🤍</span>
+  <span class="heart-float">💗</span>
+  <span class="heart-float">🧸</span>
+  <span class="heart-float">🤍</span>
+  <span class="heart-float">💗</span>
+  <span class="heart-float">🧸</span>
+  <span class="heart-float">🤍</span>
+</div>
+
+<div class="sparkles" aria-hidden="true">
+  <span class="sparkle"></span><span class="sparkle"></span><span class="sparkle"></span>
+  <span class="sparkle"></span><span class="sparkle"></span><span class="sparkle"></span>
+  <span class="sparkle"></span>
+</div>
+
+<div class="main">
+  <div class="badge">Teddy Day</div>
+
+  <div class="teddy-wrap" aria-hidden="true">
+    <svg viewBox="0 0 100 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="teddyFur" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" style="stop-color:#f0c8d4"/>
+          <stop offset="35%" style="stop-color:#e8a8b8"/>
+          <stop offset="100%" style="stop-color:#d88898"/>
+        </linearGradient>
+        <linearGradient id="teddyFurLight" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" style="stop-color:#ffe0e8"/>
+          <stop offset="100%" style="stop-color:#e8a8b8"/>
+        </linearGradient>
+        <linearGradient id="teddyBow" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" style="stop-color:#fff0f4"/>
+          <stop offset="100%" style="stop-color:#d87080"/>
+        </linearGradient>
+        <linearGradient id="teddyHeart" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" style="stop-color:#f08898"/>
+          <stop offset="100%" style="stop-color:#d86070"/>
+        </linearGradient>
+      </defs>
+      <!-- left ear (floppy) -->
+      <ellipse cx="18" cy="26" rx="15" ry="13" fill="url(#teddyFur)" transform="rotate(-20 18 26)"/>
+      <ellipse cx="20" cy="24" rx="9" ry="8" fill="url(#teddyFurLight)" opacity="0.7" transform="rotate(-20 20 24)"/>
+      <!-- right ear -->
+      <ellipse cx="82" cy="24" rx="15" ry="13" fill="url(#teddyFur)"/>
+      <ellipse cx="80" cy="22" rx="9" ry="8" fill="url(#teddyFurLight)" opacity="0.7"/>
+      <!-- body (behind arms) -->
+      <ellipse cx="50" cy="90" rx="34" ry="28" fill="url(#teddyFur)"/>
+      <!-- belly patch -->
+      <ellipse cx="50" cy="88" rx="20" ry="17" fill="url(#teddyFurLight)" opacity="0.9"/>
+      <!-- left arm -->
+      <ellipse cx="24" cy="66" rx="12" ry="14" fill="url(#teddyFur)" transform="rotate(-40 24 66)"/>
+      <!-- right arm -->
+      <ellipse cx="76" cy="66" rx="12" ry="14" fill="url(#teddyFur)" transform="rotate(40 76 66)"/>
+      <!-- left leg -->
+      <ellipse cx="36" cy="114" rx="14" ry="8" fill="url(#teddyFur)"/>
+      <ellipse cx="36" cy="113" rx="7" ry="4" fill="url(#teddyFurLight)" opacity="0.85"/>
+      <!-- right leg -->
+      <ellipse cx="64" cy="114" rx="14" ry="8" fill="url(#teddyFur)"/>
+      <ellipse cx="64" cy="113" rx="7" ry="4" fill="url(#teddyFurLight)" opacity="0.85"/>
+      <!-- head (on top of body) -->
+      <circle cx="50" cy="42" r="30" fill="url(#teddyFur)"/>
+      <ellipse cx="42" cy="36" rx="10" ry="12" fill="url(#teddyFurLight)" opacity="0.5"/>
+      <!-- bow -->
+      <ellipse cx="50" cy="56" rx="18" ry="10" fill="url(#teddyBow)"/>
+      <circle cx="50" cy="56" r="7" fill="url(#teddyBow)"/>
+      <path d="M32 56 Q24 46 32 50 Q32 62 32 56 Z" fill="url(#teddyBow)"/>
+      <path d="M68 56 Q76 46 68 50 Q68 62 68 56 Z" fill="url(#teddyBow)"/>
+      <!-- main heart (proper heart shape, held between paws) -->
+      <path d="M50 72 C38 58 34 50 42 54 C48 58 50 62 50 62 C50 62 52 58 58 54 C66 50 62 58 50 72 Z" fill="url(#teddyHeart)" stroke="#c85060" stroke-width="1"/>
+      <path d="M50 62 C46 58 44 56 48 58 C50 60 50 62 50 62 C50 62 50 60 52 58 C56 56 54 58 50 62 Z" fill="#fff" opacity="0.4"/>
+      <!-- belly tiny heart -->
+      <path d="M50 84 C47 81 46 79 48 80 C50 82 50 84 50 84 C50 84 50 82 52 80 C54 79 53 81 50 84 Z" fill="#e07080" opacity="0.9"/>
+      <!-- blush -->
+      <ellipse cx="30" cy="44" rx="7" ry="5" fill="#e8a0b0" opacity="0.45"/>
+      <ellipse cx="70" cy="44" rx="7" ry="5" fill="#e8a0b0" opacity="0.45"/>
+      <!-- eyes -->
+      <ellipse cx="36" cy="38" rx="6" ry="7" fill="#4a3528"/>
+      <ellipse cx="64" cy="38" rx="6" ry="7" fill="#4a3528"/>
+      <circle cx="37" cy="36" r="2" fill="#fff"/>
+      <circle cx="65" cy="36" r="2" fill="#fff"/>
+      <!-- nose -->
+      <ellipse cx="50" cy="48" rx="7" ry="6" fill="#4a3528"/>
+      <!-- smile -->
+      <path d="M50 52 Q44 58 50 60 Q56 58 50 52" stroke="#4a3528" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+    </svg>
+  </div>
+
+  <p class="message">
+    This teddy isn't asking for a hug…<br>
+    it's giving one 🧸🤍
+  </p>
+
+  <p class="footer-tag">Always here to hold you</p>
+</div>
+
+</body>
+</html>

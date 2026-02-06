@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Promise Day 🤝</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse 120% 100% at 50% -20%, rgba(255, 182, 193, 0.45), transparent 45%),
+    radial-gradient(ellipse 90% 80% at 50% 50%, #fff5f7, #ffe8ec),
+    radial-gradient(ellipse 100% 90% at 50% 105%, #ffdde5, #f5d0d8);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  text-align: center;
+  overflow-x: hidden;
+  overflow-y: auto;
+  position: relative;
+  animation: pageIn 0.8s ease-out;
+}
+
+@keyframes pageIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: -20%;
+  background: radial-gradient(ellipse 80% 80% at 50% 50%, rgba(255, 182, 193, 0.2) 0%, transparent 60%);
+  pointer-events: none;
+  z-index: 0;
+  animation: breathBg 6s ease-in-out infinite;
+}
+
+@keyframes breathBg {
+  0%, 100% { opacity: 0.6; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.06); }
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(ellipse 65% 55% at 50% 50%, transparent 55%, rgba(120, 60, 80, 0.05) 100%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.hearts-bg {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.heart-float {
+  position: absolute;
+  font-size: 1.1rem;
+  opacity: 0;
+  animation: floatUp 16s linear infinite;
+  bottom: -30px;
+}
+
+.heart-float:nth-child(1) { left: 8%; animation-delay: 0s; animation-duration: 14s; }
+.heart-float:nth-child(2) { left: 25%; animation-delay: -2s; animation-duration: 17s; }
+.heart-float:nth-child(3) { left: 50%; animation-delay: -4s; animation-duration: 13s; }
+.heart-float:nth-child(4) { left: 72%; animation-delay: -1s; animation-duration: 15s; }
+.heart-float:nth-child(5) { left: 90%; animation-delay: -3s; animation-duration: 16s; }
+.heart-float:nth-child(6) { left: 18%; animation-delay: -5s; animation-duration: 12s; }
+.heart-float:nth-child(7) { left: 60%; animation-delay: -2.5s; animation-duration: 18s; }
+.heart-float:nth-child(8) { left: 82%; animation-delay: -6s; animation-duration: 14s; }
+
+@keyframes floatUp {
+  0% { transform: translateY(0) scale(0.8) rotate(-8deg); opacity: 0; }
+  8% { opacity: 0.3; }
+  92% { opacity: 0.1; }
+  100% { transform: translateY(-110vh) scale(1) rotate(6deg); opacity: 0; }
+}
+
+.sparkles {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.sparkle {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: rgba(255, 182, 193, 0.85);
+  border-radius: 50%;
+  box-shadow: 0 0 8px rgba(255, 182, 193, 0.5);
+  opacity: 0;
+  animation: twinkle 2.6s ease-in-out infinite;
+}
+
+.sparkle:nth-child(1) { left: 20%; top: 25%; animation-delay: 0s; }
+.sparkle:nth-child(2) { left: 78%; top: 30%; animation-delay: 0.4s; }
+.sparkle:nth-child(3) { left: 50%; top: 20%; animation-delay: 0.8s; }
+.sparkle:nth-child(4) { left: 35%; top: 60%; animation-delay: 0.2s; }
+.sparkle:nth-child(5) { left: 65%; top: 55%; animation-delay: 0.6s; }
+.sparkle:nth-child(6) { left: 12%; top: 45%; animation-delay: 0.3s; }
+.sparkle:nth-child(7) { left: 88%; top: 50%; animation-delay: 0.7s; }
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0; transform: scale(0.8); }
+  50% { opacity: 1; transform: scale(1.2); }
+}
+
+.main {
+  position: relative;
+  z-index: 2;
+  max-width: 360px;
+  padding: 28px 24px;
+  color: #4a2830;
+}
+
+.badge {
+  display: inline-block;
+  font-size: 0.85rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: rgba(139, 74, 85, 0.9);
+  margin-bottom: 8px;
+  opacity: 0;
+  animation: fadeIn 0.7s ease-out 0.2s forwards;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+h2 {
+  font-size: 1.6rem;
+  font-weight: 600;
+  margin: 0 0 28px;
+  color: #8b4a55;
+  opacity: 0;
+  animation: fadeIn 0.8s ease-out 0.5s forwards;
+}
+
+.promise {
+  font-size: 1.12rem;
+  line-height: 1.6;
+  margin: 0 0 16px;
+  color: rgba(74, 40, 48, 0.92);
+  opacity: 0;
+  transform: translateY(12px);
+  animation: promiseIn 1s ease-out forwards;
+}
+
+.promise:nth-child(3) { animation-delay: 1s; }
+.promise:nth-child(4) { animation-delay: 2s; }
+.promise:nth-child(5) { animation-delay: 3s; }
+.promise:nth-child(6) { animation-delay: 4s; }
+.promise:nth-child(7) { animation-delay: 5s; }
+.promise:nth-child(8) { animation-delay: 6s; }
+.promise:nth-child(9) { animation-delay: 7s; }
+.promise:nth-child(10) { animation-delay: 8s; }
+.promise:nth-child(11) { animation-delay: 9s; }
+.promise:nth-child(12) { animation-delay: 10s; }
+
+@keyframes promiseIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.divider {
+  width: 48px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(184, 92, 108, 0.45), transparent);
+  margin: 24px auto 20px;
+  border: none;
+  border-radius: 1px;
+  opacity: 0;
+  animation: fadeIn 0.8s ease-out 11.2s forwards;
+}
+
+.final {
+  font-size: 1.05rem;
+  line-height: 1.65;
+  color: rgba(74, 40, 48, 0.9);
+  font-style: italic;
+  opacity: 0;
+  animation: fadeIn 1s ease-out 11.5s forwards;
+}
+
+.final .highlight {
+  font-style: normal;
+  font-weight: 600;
+  color: #8b4a55;
+}
+
+.footer-tag {
+  margin-top: 24px;
+  font-size: 0.88rem;
+  color: rgba(139, 74, 85, 0.7);
+  letter-spacing: 0.12em;
+  opacity: 0;
+  animation: fadeIn 0.8s ease-out 12.2s forwards;
+}
+</style>
+</head>
+<body>
+
+<div class="hearts-bg" aria-hidden="true">
+  <span class="heart-float">🤍</span>
+  <span class="heart-float">💗</span>
+  <span class="heart-float">🤍</span>
+  <span class="heart-float">💗</span>
+  <span class="heart-float">🤍</span>
+  <span class="heart-float">💗</span>
+  <span class="heart-float">🤍</span>
+  <span class="heart-float">💗</span>
+</div>
+
+<div class="sparkles" aria-hidden="true">
+  <span class="sparkle"></span><span class="sparkle"></span><span class="sparkle"></span>
+  <span class="sparkle"></span><span class="sparkle"></span><span class="sparkle"></span>
+  <span class="sparkle"></span>
+</div>
+
+<div class="main">
+  <div class="badge">Promise Day</div>
+  <h2>Promises I Keep 🤍</h2>
+
+  <div class="promise">I promise to respect your feelings.</div>
+  <div class="promise">I promise to listen more than I speak.</div>
+  <div class="promise">I promise to grow, even when it's hard.</div>
+  <div class="promise">I promise to choose kindness over ego.</div>
+  <div class="promise">I promise to be there when you need me most.</div>
+  <div class="promise">I promise to celebrate your wins and hold you through the hard days.</div>
+  <div class="promise">I promise to be honest, even when it's difficult.</div>
+  <div class="promise">I promise to keep choosing you, every day.</div>
+  <div class="promise">I promise to protect your peace and our bond.</div>
+  <div class="promise">I promise to love you with patience and intention.</div>
+
+  <hr class="divider" aria-hidden="true">
+  <div class="final">
+    Promises don't need witnesses…<br>
+    only <span class="highlight">consistency</span> 🤍
+  </div>
+
+  <p class="footer-tag">I mean every word</p>
+</div>
+
+</body>
+</html>
